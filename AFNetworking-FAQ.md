@@ -9,6 +9,7 @@ NSData *imageData = UIImagePNGRepresentation(image);
 NSURLRequest *request = [client multipartFormRequestWithMethod:@"POST" path:@"/upload" parameters:nil constructingBodyWithBlock: ^(id <AFMultipartFormData> formData) {
 	[formData appendPartWithFileData:imageData mimeType:@"image/png" name:@"avatar"];
 }];
+```
 
 You could then pass `request` into any request operation, like `AFJSONRequestOperation -JSONRequestOperationWithRequest:success:failure:`.
 
@@ -31,6 +32,7 @@ You should set the expiration handler to cancel any remaining operations for an 
         [[YourHTTPClient sharedClient] cancelAllHTTPOperations];
     }];
 }
+```
 
 ## How do I send JSON parameters in my request?
 
