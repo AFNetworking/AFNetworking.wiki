@@ -38,10 +38,9 @@ Now that our project is all set up with AFNetworking, let's try building the pro
 
 If everything builds alright, feel free to skip to Step 4.
 
+If you get a bunch of errors, it's probably because your project  uses Automatic Reference Counting, or ARC for memory management.  This isn't a huge problem, but it does means is that we need to add a compiler flag to let Xcode know not to use ARC when compiling AFNetworking files.
 
 ![Xcode Build Failure](https://github.com/AFNetworking/AFNetworking/wiki/images/getting-started-figure-3.png "Xcode Build Failure")
-
-If you get a bunch of errors, it's probably because your project  uses Automatic Reference Counting, or ARC for memory management.  This isn't a huge problem, but it does means is that we need to add a compiler flag to let Xcode know not to use ARC when compiling AFNetworking files.
 
 ### Configuring AFNetworking in ARC Projects
 
