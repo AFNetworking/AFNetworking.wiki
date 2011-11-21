@@ -6,7 +6,7 @@ These step-by-step instructions are written for Xcode 4.2, using either the iOS 
 
 First, we need to download the latest source code from the [AFNetworking repository](http://github.com/AFNetworking/AFNetworking/).
 
-[Click here to download AFNetworking in a zip archive](https://github.com/AFNetworking/AFNetworking/zipball/master)
+**[Click here to download AFNetworking in a zip archive](https://github.com/AFNetworking/AFNetworking/zipball/master)**
 
 Once the download has finished, unarchive the zip file and open the resulting directory. The folder we'll be interested in later is named "AFNetworking", but hold off on doing anything with that for a moment.
 
@@ -18,7 +18,11 @@ An Xcode project file organizes your source code files and manages the settings 
 
 For now, we're interested in the directory listing on the left. If you don't see a list of files, go to "View > Navigators > Show Project Navigator", or use its keyboard shortcut, `⌘1`.
 
+![Xcode Project Navigator](https://github.com/AFNetworking/AFNetworking/wiki/images/getting-started-figure-1.png "Xcode Project Navigator")
+
 Now, go to "File > Add Files to '(Project Name)…'". You will be presented with a dialog sheet with a file browser and a few other controls. In the file browser, go to that unarchived folder from the code we downloaded a few minutes ago, and select that "AFNetworking" folder (be sure to select the folder itself, rather than any the files in the directory). 
+
+![Xcode Add Files ](https://github.com/AFNetworking/AFNetworking/wiki/images/getting-started-figure-2.png "Xcode Add Files")
 
 Check that the options below the file browser are as follows:
 
@@ -35,6 +39,8 @@ Now that our project is all set up with AFNetworking, let's try building the pro
 If everything builds alright, feel free to skip to Step 4.
 
 
+![Xcode Build Failure](https://github.com/AFNetworking/AFNetworking/wiki/images/getting-started-figure-3.png "Xcode Build Failure")
+
 If you get a bunch of errors, it's probably because your project  uses Automatic Reference Counting, or ARC for memory management.  This isn't a huge problem, but it does means is that we need to add a compiler flag to let Xcode know not to use ARC when compiling AFNetworking files.
 
 ### Configuring AFNetworking in ARC Projects
@@ -44,6 +50,8 @@ At the root of your project navigator, at the very top, there will be a blue ico
 On the left side of the configuration view, select the target icon. There will be 5 tabs along the top of the view; select "Build Phases".
 
 Under "Build Phases", click the disclosure arrow for "Compile Sources". For all of the files in AFNetworking (you should see "…in AFNetworking" in light gray at the end of the filename), double click or press enter and add the following compiler flag: `-fno-objc-arc`.
+
+![Xcode Compiler Flags](https://github.com/AFNetworking/AFNetworking/wiki/images/getting-started-figure-4.png "Xcode Compiler Flags")
 
 Once you've done that for each AFNetworking source file, try to build the project again. If all goes well, the project should now compile.
 
@@ -84,6 +92,18 @@ Another option would be to take advantage of the fact that `AFJSONRequestOperati
 
 One last note: in addition to JSON, AFNetworking has a handful of request operations that download data and automatically convert it to things like [XML](http://afnetworking.org/Documentation/Classes/AFXMLRequestOperation.html), [Images](http://afnetworking.org/Documentation/Classes/AFImageRequestOperation.html), and Property Lists (http://afnetworking.org/Documentation/Classes/AFPropertyListRequestOperation.html).
 
+### Download and Display Images
+
+AFNetworking makes downloading and setting images as simple as getting an image from the project.
+
+Start by adding `#import "UIImageView+AFNetworking"` to the top of a controller or a view implementation file. This [category](http://developer.apple.com/library/ios/#documentation/cocoa/conceptual/objectivec/Chapters/ocCategories.html) adds methods to `UIImageView`, like:
+
+`[imageView setImageWithURL:[NSURL URLWithString:@"…"]];`
+
+A longer form of this method also allow you to set a placeholder image while the image is downloading.
+
+Use this anytime you need to load a remote image from the server.
+
 ### Interact with an API, Web Service, or Application
 
 Chances are pretty good that most if not all of the network requests you make are to a single API or web service, like a Rails or Sinatra backend.
@@ -101,18 +121,6 @@ Here are some guidelines on how best to use `AFHTTPClient`:
 - If you need to configure or hold a reference to a request operation before it's enqueued into the client's operation queue, use `-HTTPRequestOperationWithRequest:success:failure`. Likewise with the URL request object, use `requestWithMethod:path:parameters`.
 
 A good example of an `AFHTTPClient` subclass can be found in the example project: `AFGowallaAPIClient`. Use it as a starting point for your own client.
-
-### Download and Display Images
-
-AFNetworking makes downloading and setting images as simple as getting an image from the project.
-
-Start by adding `#import "UIImageView+AFNetworking"` to the top of a controller or a view implementation file. This [category](http://developer.apple.com/library/ios/#documentation/cocoa/conceptual/objectivec/Chapters/ocCategories.html) adds methods to `UIImageView`, like:
-
-`[imageView setImageWithURL:[NSURL URLWithString:@"…"]];`
-
-A longer form of this method also allow you to set a placeholder image while the image is downloading.
-
-Play around with this anytime you need to load a remote image from the server--you'll love it!
 
 ## Next Steps
 
