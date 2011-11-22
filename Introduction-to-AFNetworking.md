@@ -6,8 +6,10 @@ What follows is an overview of the design principles and guiding ideas behind AF
 
 At the core of AFNetworking is [`AFURLConnectionOperation`](http://engineering.gowalla.com/AFNetworking/Classes/AFURLConnectionOperation.html), whose sole purpose is to make asynchronous network requests. Each operation manages a single request from start to finish.
 
-    NSURLRequest *request = [NSURLRequest requestWithURL:[NSURL URLWithString:@"http://example.com"]];
-    AFURLConnectionOperation *operation = [[[AFURLConnectionOperation alloc] initWithRequest:request] autorelease];
+``` objective-c
+NSURLRequest *request = [NSURLRequest requestWithURL:[NSURL URLWithString:@"http://example.com"]];
+AFURLConnectionOperation *operation = [[[AFURLConnectionOperation alloc] initWithRequest:request] autorelease];
+```
 
 As the name implies, `AFURLConnectionOperation` communicates over an `NSURLConnection`. Also implied by its name, `AFURLConnectionOperation` is a subclass of `NSOperation`. In combination, we get something that can execute concurrently with other network operations, and--if the need arises--be cancelled at a moment's notice.
 
