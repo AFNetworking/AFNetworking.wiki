@@ -76,10 +76,4 @@ Thus concludes our whirlwind tour of AFNetworking. We hope you've been emboldene
 
 Looking for a place to start? Check out the [README](https://github.com/AFNetworking/AFNetworking/blob/master/README.md) for some really useful code samples. AFNetworking also has some [great documentation](http://engineering.gowalla.com/AFNetworking/) (if I don't say so myself)
 
-## Colophon 
-
-AFNetworking was created by [Scott Raymond](http://github.com/sco/) and [Mattt Thompson](http://github.com/mattt/) during the development of [Gowalla for iPhone 4.0](http://itunes.apple.com/us/app/gowalla/id304510106?mt=8). It's the culmination of months of work by the authors and collaboration with dozens of open-source contributors.
-
-AFNetworking was open-sourced in June of 2011; as of this writing, just 4 months later, it has reached [over 1,000 watchers](https://github.com/AFNetworking/AFNetworking/watchers) on GitHub.
-
 If you'd like to contribute to AFNetworking, we would most certainly appreciate the help. [Open an issue on GitHub](https://github.com/AFNetworking/AFNetworking/issues), or if you feel so inclined, create a patch and submit a pull request. Also, if you are fluent in a language other than English, we'd love to make translations of the documentation available.
