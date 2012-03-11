@@ -1,3 +1,20 @@
+## How is AFNetworking affected by Gowalla's acquisition? Will AFNetworking Be Maintained?
+
+**AFNetworking will continue to be released and actively maintained by its creators and contributors under the MIT License.** 
+
+No matter what happens to Gowalla, AFNetworking is here to stay.
+
+## Why not just use NSURLConnection?
+
+While `NSURLConnection` provides `+sendAsynchronousRequest:queue:completionHandler:` and `+sendSynchronousRequest:returningResponse:error:`, there are many benefits to using AFNetworking:
+
+- `AFURLConnectionOperation` and its subclasses inherit from `NSOperation`, which allows requests to be cancelled, suspended / resumed, and managed by an `NSOperationQueue`.
+- `AFURLConnectionOperation` also allows you to easily stream uploads and downloads, handle authentication challenges, monitor upload and download progress, and control the cacheing behavior or requests.
+- `AFHTTPRequestOperation` and its subclasses distinguish between successful and unsuccessful requests based on HTTP status codes and content type.
+- AFNetworking includes media-specific request operations that transform `NSData` into more useable formats, like JSON, XML, images, and property lists.
+- `AFHTTPClient` provides a convenient interface to interact with web services, including default headers, authentication, network reachability monitoring, batched operations, query string parameter serialization, and multipart form requests.
+- `UIImageView+AFNetworking` adds a convenient way to asynchronously loads images.
+
 ## How do I upload a file?
 
 Uploading a file is really just constructing an HTTP multi-part form body for a URL request.`AFHTTPClient` provides several helper functions that make this easy.
@@ -7,7 +24,7 @@ To create the request object, you would do something like:
 ``` objective-c
 NSData *imageData = UIImagePNGRepresentation(image);
 NSURLRequest *request = [client multipartFormRequestWithMethod:@"POST" path:@"/upload" parameters:nil constructingBodyWithBlock: ^(id <AFMultipartFormData> formData) {
-	[formData appendPartWithFileData:imageData mimeType:@"image/png" name:@"avatar"];
+  [formData appendPartWithFileData:imageData mimeType:@"image/png" name:@"avatar"];
 }];
 ```
 
@@ -19,16 +36,20 @@ AFNetworking takes advantage of the cacheing functionality already provided by `
 
 We strongly recommend you try out [Pete Steinberger's fork of SDURLCache](https://github.com/steipete/SDURLCache), which provides disk cacheing, which is not otherwise implemented by `NSURLCache` on iOS.
 
-## How do you keep requests running in the background after the app has been dismissed?
+## How do I use gzip compression with AFNetworking?
 
-Any request operations running or enqueued in an `NSOperationQueue` will continue to run if you kick off a background task in your AppDelegate's `-applicationWillResignActive:` method. 
+AFNetworking does not include any mechanisms for gzip compression, but you can easily compress data manually or by using libraries like [Godzippa](https://github.com/mattt/Godzippa) (you will likely need to add the `zlib` library in your build target). Simply take the `HTTPBody` from a `NSMutableURLRequest`, compress the data, and re-set it before creating the operation using the request. Gzip decompression from server responses is already built into AFNetworking, as `NSURLConnection` will automatically decompress responses with the `Content-Encoding: gzip` HTTP header.
+
+## How do I keep requests running in the background after the app has been dismissed?
+
+Any request operations running or enqueued in an `NSOperationQueue` will continue to run if you kick off a background task in your AppDelegate's `-applicationWillResignActive:` method.
 
 You should set the expiration handler to cancel any remaining operations for an HTTP client or other operation queues for example:
 
 ``` objective-c
 - (void)applicationWillResignActive:(UIApplication *)application {
     [application beginBackgroundTaskWithExpirationHandler:^(void) {
-	[networkOperationQueue cancelAllOperations];
+        [networkOperationQueue cancelAllOperations];
         [[YourHTTPClient sharedClient] cancelAllHTTPOperations];
     }];
 }
@@ -48,7 +69,27 @@ If you wanted to update a progress bar, you could set the respective progress bl
 
 ## How do I make streaming requests?
 
-All request operations have the `inputStream` and `outputStream` property. To download data as its sent from the server, set the `outputStream` property with an `NSOutputStream` object,  To upload the contents of a file, for instance, by streaming it into the body of a request, set `inputStream` with an `NSInputStream` object.
+All request operations have the `inputStream` and `outputStream` property. To download data as its sent from the server, set the `outputStream` property with an `NSOutputStream` object,  To upload the contents of a file, for instance, by streaming it into the body of a request, set `inputStream` with an `NSInputStream` object. To stream multiple files in a given request, build a multipart form request, serialize to a temp file on disk, and stream that file.
+
+## How do I wait for `completionBlock` to finish?
+
+The short answer is: you don't. Access the `responseObject` properties as needed once the operation is finished.
+
+If you are using batched operations, or chaining operations in a complex way, you may run into issues caused by there not being any guarantees of when and how long an operation's `completionBlock` is run. Keep in mind that the default `completionBlocks` often do nothing more than serialize response objects, which are accessible as a property on the operation. So, for example, if you wish to create a set of records from the JSON of multiple operations in a batch, you could omit `completionBlock`s for each operation, and instead enumerate each of the finished operations in the batch callback and access the `responseJSON` property directly.
+
+## Why don't I get JSON / XML / Property List in my HTTP client callbacks?
+
+These content types are only returned as the response object for requests when 1) the HTTP client has registered the appropriate `AFHTTPRequestOperation` subclass with `-registerHTTPOperationClass:`, and 2) the request `Accept` HTTP header is appropriate for the content type requested. Not doing this may result in getting an `NSData` instance of the success or failure callback blocks of methods like `getPath:parameters:success:failure`.
+
+So to work with JSON data, for example, do `[client registerHTTPOperationClass:[AFJSONRequestOperation class]]` and `[client addDefaultHeader:@"Accept" value:@"application/json"]` when initializing the HTTP client.
+
+## How can I wait for a group of requests to finish before processing them?
+
+Use `AFHTTPClient -enqueueBatchOfHTTPRequestOperationsWithRequests:progressBlock:completionBlock:` or `-enqueueBatchOfHTTPRequestOperations:progressBlock:completionBlock:` to batch a series of requests together, specifying a callback for when all of the requests have finished. As mentioned in the question about waiting for completion blocks to finish, you may not want to set completion blocks on each individual operation, and instead access the response object properties directly in the batch completion block.
+
+## Can I use AFNetworking for OAuth?
+
+Yes. Check out [AFOAuth2Client](https://github.com/AFNetworking/AFOAuth2Client).
 
 ## Is AFNetworking compatible with [ARC](http://clang.llvm.org/docs/AutomaticReferenceCounting.html)?
 
