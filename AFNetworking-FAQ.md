@@ -1,4 +1,4 @@
-## How is AFNetworking affected by Gowalla's acquisition? Will AFNetworking Be Maintained?
+## How is AFNetworking affected by Gowalla's acquisition?
 
 **AFNetworking will continue to be released and actively maintained by its creators and contributors under the MIT License.** 
 
