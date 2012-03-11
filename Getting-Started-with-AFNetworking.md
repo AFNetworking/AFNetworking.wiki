@@ -83,7 +83,7 @@ The `success` and `failure` parameters take block arguments. Blocks are a relati
 
 In the case of our `success` and `failure` callback blocks, we're specifying what should happen _after_ the request finishes. The request happens in the background, without locking up or slowing down the app. Depending on whether the response from the server indicates success (e.g. `200` status code and JSON `Content-Type`), or failure (e.g. `404` status code or unknown MIME type), the code in the corresponding block will be executed.
 
-You'll notice that the argument for `success` is `^(NSURLRequest *request, NSHTTPURLResponse *response, id JSON)`. The carrot (`^`) indicates that what follows is part of a block. The other arguments: `request`, `response`, and `JSON` are local variables that are passed into the block. In the block, we can use these values to do things like log the contents of the JSON (like in our example), or do more useful things, like populate an `NSArray` to update the data source of a `UITableView`.
+You'll notice that the argument for `success` is `^(NSURLRequest *request, NSHTTPURLResponse *response, id JSON)`. The caret (`^`) indicates that what follows is part of a block. The other arguments: `request`, `response`, and `JSON` are local variables that are passed into the block. In the block, we can use these values to do things like log the contents of the JSON (like in our example), or do more useful things, like populate an `NSArray` to update the data source of a `UITableView`.
 
 After constructing the operation object, we have to start it somehow. In the example, we simply send `-start`, which kicks off the request and returns immediately.
 
