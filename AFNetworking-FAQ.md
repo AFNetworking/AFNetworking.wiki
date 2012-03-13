@@ -91,6 +91,10 @@ Use `AFHTTPClient -enqueueBatchOfHTTPRequestOperationsWithRequests:progressBlock
 
 Yes. Check out [AFOAuth2Client](https://github.com/AFNetworking/AFOAuth2Client).
 
+## What's the best way to test/mock network requests with AFNetworking?
+
+Use [NSURLProtocol](https://developer.apple.com/library/mac/#documentation/Cocoa/Reference/Foundation/Classes/NSURLProtocol_Class/Reference/Reference.html) to intercept requests before they hit the network, and return canned responses using local data. More information about this technique [can be found in this blog post by Claus Broch](http://www.infinite-loop.dk/blog/2011/09/using-nsurlprotocol-for-injecting-test-data/).
+
 ## Is AFNetworking compatible with [ARC](http://clang.llvm.org/docs/AutomaticReferenceCounting.html)?
 
 Yes--projects with Automatic Reference Counting (ARC) enabled can use AFNetworking. However, since AFNetworking's codebase does not yet use ARC, you will need to add compiler flags to get everything working. In Xcode, go to your active target and select the "Build Phases" tab. In the "Compiler Flags" column, set `-fno-objc-arc` for each of the AFNetworking source files.
