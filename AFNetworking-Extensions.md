@@ -11,7 +11,7 @@ Beyond the AFNetworking core lies a constellation of libraries shared by the com
 ## Third-Party
 
 - [AFOAuth1Client](https://github.com/mattt/AFOAuth1Client) - Client for [OAuth 1.0a Authentication](http://oauth.net/core/1.0a/)
-- [AFNetwork-JSON-RPC-Client])(https://github.com/wiistriker/AFNetwork-JSON-RPC-Client) - Client for [JSON-RPC](http://json-rpc.org/)
+- [AFNetwork-JSON-RPC-Client](https://github.com/wiistriker/AFNetwork-JSON-RPC-Client) - Client for [JSON-RPC](http://json-rpc.org/)
 - [KHGravatar](https://github.com/kcharwood/KHGravatar) - `UIImageView` Category for Fetching Gravatar Images by Email Address.
 - [KGTouchXMLRequestOperation](https://github.com/kgutteridge/KGTouchXMLRequestOperation) - Extension for [TouchXML](https://github.com/TouchCode/TouchXML)
 - [AFGDataXMLRequestOperation](https://github.com/graetzer/AFGDataXMLRequestOperation) - Extension for GDataXML
