@@ -6,4 +6,4 @@ Beyond the AFNetworking core lies a constellation of libraries shared by the com
 - [AFAmazonS3Client](https://github.com/AFNetworking/AFAmazonS3Client) - Client for the [Amazon S3 API](http://aws.amazon.com/s3/)
 - [AFKissXMLRequestOperation](https://github.com/AFNetworking/AFKissXMLRequestOperation) - Extension for [KissXML](https://github.com/robbiehanson/KissXML)
 - [AFCollectionJSONRequestOperation](https://github.com/AFNetworking/AFCollectionJSONRequestOperation) - Extension for [Collection+JSON Hypermedia](http://www.amundsen.com/media-types/collection/)
-- [AFHTTPRequestOperationLogger](https://github.com/AFNetworking/AFHTTPRequestOperationLogger) - AFNetworking Extension for HTTP Request Logging
+- [AFHTTPRequestOperationLogger](https://github.com/AFNetworking/AFHTTPRequestOperationLogger) - Extension for HTTP Request Logging
