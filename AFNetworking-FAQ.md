@@ -34,7 +34,7 @@ You could then pass `request` into any request operation, like `AFJSONRequestOpe
 
 AFNetworking takes advantage of the cacheing functionality already provided by `NSURLCache` and any of its subclasses.
 
-We strongly recommend you try out [Pete Steinberger's fork of SDURLCache](https://github.com/steipete/SDURLCache), which provides disk cacheing, which is not otherwise implemented by `NSURLCache` on iOS.
+We strongly recommend you try out [Pete Steinberger's fork of SDURLCache](https://github.com/steipete/SDURLCache), which provides disk cacheing, which is not otherwise implemented by `NSURLCache` on iOS. You may find it useful to set `ignoreMemoryOnlyStoragePolicy` to `YES` for the `SDURLCache` instance, which will ensure that images will be cached to disk more consistently for offline use.
 
 ## How do I use gzip compression with AFNetworking?
 
