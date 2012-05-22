@@ -81,7 +81,7 @@ If you are using batched operations, or chaining operations in a complex way, yo
 
 These content types are only returned as the response object for requests when 1) the HTTP client has registered the appropriate `AFHTTPRequestOperation` subclass with `-registerHTTPOperationClass:`, and 2) the request `Accept` HTTP header is appropriate for the content type requested. Not doing this may result in getting an `NSData` instance of the success or failure callback blocks of methods like `getPath:parameters:success:failure`.
 
-So to work with JSON data, for example, do `[client registerHTTPOperationClass:[AFJSONRequestOperation class]]` and `[client addDefaultHeader:@"Accept" value:@"application/json"]` when initializing the HTTP client.
+So to work with JSON data, for example, do `[client registerHTTPOperationClass:[AFJSONRequestOperation class]]` and `[client setDefaultHeader:@"Accept" value:@"application/json"]` when initializing the HTTP client.
 
 ## How can I wait for a group of requests to finish before processing them?
 
