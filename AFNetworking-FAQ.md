@@ -15,6 +15,12 @@ While `NSURLConnection` provides `+sendAsynchronousRequest:queue:completionHandl
 - `AFHTTPClient` provides a convenient interface to interact with web services, including default headers, authentication, network reachability monitoring, batched operations, query string parameter serialization, and multipart form requests.
 - `UIImageView+AFNetworking` adds a convenient way to asynchronously loads images.
 
+## Does AFNetworking have any cacheing mechanisms built-in?
+
+AFNetworking takes advantage of the cacheing functionality already provided by `NSURLCache` and any of its subclasses.
+
+We strongly recommend you try out [Pete Steinberger's fork of SDURLCache](https://github.com/steipete/SDURLCache), which provides disk cacheing, which is not otherwise implemented by `NSURLCache` on iOS. You may find it useful to set `ignoreMemoryOnlyStoragePolicy` to `YES` for the `SDURLCache` instance, which will ensure that images will be cached to disk more consistently for offline use.
+
 ## How do I upload a file?
 
 Uploading a file is really just constructing an HTTP multi-part form body for a URL request.`AFHTTPClient` provides several helper functions that make this easy.
@@ -30,11 +36,13 @@ NSURLRequest *request = [client multipartFormRequestWithMethod:@"POST" path:@"/u
 
 You could then pass `request` into any request operation, like `AFJSONRequestOperation -JSONRequestOperationWithRequest:success:failure:`.
 
-## Does AFNetworking have any cacheing mechanisms built-in?
+## How do I download a file?
 
-AFNetworking takes advantage of the cacheing functionality already provided by `NSURLCache` and any of its subclasses.
+Use the `outputStream` property of `AFURLConnectionOperation` or its subclasses, setting it to an `NSOutputStream` that streams to a file at a specified path:
 
-We strongly recommend you try out [Pete Steinberger's fork of SDURLCache](https://github.com/steipete/SDURLCache), which provides disk cacheing, which is not otherwise implemented by `NSURLCache` on iOS. You may find it useful to set `ignoreMemoryOnlyStoragePolicy` to `YES` for the `SDURLCache` instance, which will ensure that images will be cached to disk more consistently for offline use.
+``` objective-c
+operation.outputStream = [NSOutputStream outputStreamToFileAtPath:@"download.zip" append:NO];
+```
 
 ## How do I use gzip compression with AFNetworking?
 
@@ -42,17 +50,12 @@ AFNetworking does not include any mechanisms for gzip compression, but you can e
 
 ## How do I keep requests running in the background after the app has been dismissed?
 
-Any request operations running or enqueued in an `NSOperationQueue` will continue to run if you kick off a background task in your AppDelegate's `-applicationWillResignActive:` method.
-
-You should set the expiration handler to cancel any remaining operations for an HTTP client or other operation queues for example:
+As of AFNetworking 1.0RC1, `AFURLConnectionOperation` has a `setShouldExecuteAsBackgroundTaskWithExpirationHandler:` method that can be used to have operations continue when an app is dismissed and enters the background:
 
 ``` objective-c
-- (void)applicationWillResignActive:(UIApplication *)application {
-    [application beginBackgroundTaskWithExpirationHandler:^(void) {
-        [networkOperationQueue cancelAllOperations];
-        [[YourHTTPClient sharedClient] cancelAllHTTPOperations];
-    }];
-}
+[self setShouldExecuteAsBackgroundTaskWithExpirationHandler:^{
+  // Clean up anything that needs to be handled if the request times out
+}];
 ```
 
 ## How do I send JSON parameters in my request?
