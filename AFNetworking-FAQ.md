@@ -44,6 +44,8 @@ Use the `outputStream` property of `AFURLConnectionOperation` or its subclasses,
 operation.outputStream = [NSOutputStream outputStreamToFileAtPath:@"download.zip" append:NO];
 ```
 
+This is _especially_ useful when you're downloading anything relatively large (more than a few MB), since the contents of the file will be streamed directly to the file, rather than being stored in memory. 
+
 ## How do I use gzip compression with AFNetworking?
 
 AFNetworking does not include any mechanisms for gzip compression, but you can easily compress data manually or by using libraries like [Godzippa](https://github.com/mattt/Godzippa) (you will likely need to add the `zlib` library in your build target). Simply take the `HTTPBody` from a `NSMutableURLRequest`, compress the data, and re-set it before creating the operation using the request. Gzip decompression from server responses is already built into AFNetworking, as `NSURLConnection` will automatically decompress responses with the `Content-Encoding: gzip` HTTP header.
