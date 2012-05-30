@@ -1,25 +1,19 @@
-## How is AFNetworking affected by Gowalla's acquisition?
-
-**AFNetworking will continue to be released and actively maintained by its creators and contributors under the MIT License.** 
-
-No matter what happens to Gowalla, AFNetworking is here to stay.
-
 ## Why not just use NSURLConnection?
 
 While `NSURLConnection` provides `+sendAsynchronousRequest:queue:completionHandler:` and `+sendSynchronousRequest:returningResponse:error:`, there are many benefits to using AFNetworking:
 
 - `AFURLConnectionOperation` and its subclasses inherit from `NSOperation`, which allows requests to be cancelled, suspended / resumed, and managed by an `NSOperationQueue`.
-- `AFURLConnectionOperation` also allows you to easily stream uploads and downloads, handle authentication challenges, monitor upload and download progress, and control the cacheing behavior or requests.
+- `AFURLConnectionOperation` also allows you to easily stream uploads and downloads, handle authentication challenges, monitor upload and download progress, and control the caching behavior or requests.
 - `AFHTTPRequestOperation` and its subclasses distinguish between successful and unsuccessful requests based on HTTP status codes and content type.
 - AFNetworking includes media-specific request operations that transform `NSData` into more useable formats, like JSON, XML, images, and property lists.
 - `AFHTTPClient` provides a convenient interface to interact with web services, including default headers, authentication, network reachability monitoring, batched operations, query string parameter serialization, and multipart form requests.
 - `UIImageView+AFNetworking` adds a convenient way to asynchronously loads images.
 
-## Does AFNetworking have any cacheing mechanisms built-in?
+## Does AFNetworking have any caching mechanisms built-in?
 
-AFNetworking takes advantage of the cacheing functionality already provided by `NSURLCache` and any of its subclasses.
+AFNetworking takes advantage of the caching functionality already provided by `NSURLCache` and any of its subclasses.
 
-We strongly recommend you try out [Pete Steinberger's fork of SDURLCache](https://github.com/steipete/SDURLCache), which provides disk cacheing, which is not otherwise implemented by `NSURLCache` on iOS. You may find it useful to set `ignoreMemoryOnlyStoragePolicy` to `YES` for the `SDURLCache` instance, which will ensure that images will be cached to disk more consistently for offline use.
+We recommend you try out [Pete Steinberger's fork of SDURLCache](https://github.com/steipete/SDURLCache), which provides disk caching, which is not otherwise implemented by `NSURLCache` on iOS. You may find it useful to set `ignoreMemoryOnlyStoragePolicy` to `YES` for the `SDURLCache` instance, which will ensure that images will be cached to disk more consistently for offline use (which, as reported in the `SDURLCache` README, iOS 5 appears to support, but it still remains a good option if you need to support iOS 4)
 
 ## How do I upload a file?
 
@@ -107,6 +101,12 @@ Yes--projects with Automatic Reference Counting (ARC) enabled can use AFNetworki
 ## When will AFNetworking transition to ARC?
 
 We are holding off on transitioning the codebase to ARC until a majority of developers have made the switch themselves. This decision is made in the hopes of not only maximizing compatibility of the library, but to keep the codebase accessible to programmers who are not yet familiar with ARC. Rather than duplicating work across branching, or complicating matters with pre-processor macros, AFNetworking will make the transition all at once, which will be tagged as a new major release. We expect to make this transition sometime in early 2012.
+
+## How is AFNetworking affected by Gowalla's acquisition?
+
+**AFNetworking will continue to be released and actively maintained by its creators and contributors under the MIT License.** 
+
+No matter what happens to Gowalla, AFNetworking is here to stay.
 
 ## What's with the "AF" prefix?
 
