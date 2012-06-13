@@ -13,7 +13,7 @@ While `NSURLConnection` provides `+sendAsynchronousRequest:queue:completionHandl
 
 AFNetworking takes advantage of the caching functionality already provided by `NSURLCache` and any of its subclasses.
 
-We recommend you try out [Pete Steinberger's fork of SDURLCache](https://github.com/steipete/SDURLCache), which provides disk caching, which is not otherwise implemented by `NSURLCache` on iOS. You may find it useful to set `ignoreMemoryOnlyStoragePolicy` to `YES` for the `SDURLCache` instance, which will ensure that images will be cached to disk more consistently for offline use (which, as reported in the `SDURLCache` README, iOS 5 appears to support, but it still remains a good option if you need to support iOS 4)
+We recommend you try out [Pete Steinberger's fork of SDURLCache](https://github.com/steipete/SDURLCache), which provides disk caching, which is not otherwise implemented by `NSURLCache` on iOS. You may find it useful to set `ignoreMemoryOnlyStoragePolicy` to `YES` for the `SDURLCache` instance, which will ensure that images will be cached to disk more consistently for offline use (which, as reported in the `SDURLCache` README, iOS 5 supports, but only for `http`, so it still remains a good option if you want to support iOS 4 or `https`)
 
 ## How do I upload a file?
 
