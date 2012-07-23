@@ -51,6 +51,7 @@ As of AFNetworking 1.0RC1, `AFURLConnectionOperation` has a `setShouldExecuteAsB
 ``` objective-c
 [self setShouldExecuteAsBackgroundTaskWithExpirationHandler:^{
   // Clean up anything that needs to be handled if the request times out
+  // It may be useful to initially check whether the operation finished or was cancelled
 }];
 ```
 
@@ -92,7 +93,7 @@ Yes. Check out [AFOAuth2Client](https://github.com/AFNetworking/AFOAuth2Client).
 
 ## What's the best way to test/mock network requests with AFNetworking?
 
-Use [NSURLProtocol](https://developer.apple.com/library/mac/#documentation/Cocoa/Reference/Foundation/Classes/NSURLProtocol_Class/Reference/Reference.html) to intercept requests before they hit the network, and return canned responses using local data. More information about this technique [can be found in this blog post by Claus Broch](http://www.infinite-loop.dk/blog/2011/09/using-nsurlprotocol-for-injecting-test-data/).
+Use [NSURLProtocol](https://developer.apple.com/library/mac/#documentation/Cocoa/Reference/Foundation/Classes/NSURLProtocol_Class/Reference/Reference.html) to intercept requests before they hit the network, and return canned responses using local data. More information about this technique [can be found in this blog post by Claus Broch](http://www.infinite-loop.dk/blog/2011/09/using-nsurlprotocol-for-injecting-test-data/). You may also want to try [OHHTTPStubs](https://github.com/AliSoftware/OHHTTPStubs), which provides a block-based interface around these patterns.
 
 ## Is AFNetworking compatible with [ARC](http://clang.llvm.org/docs/AutomaticReferenceCounting.html)?
 
