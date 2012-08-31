@@ -103,6 +103,14 @@ Yes--projects with Automatic Reference Counting (ARC) enabled can use AFNetworki
 
 We are holding off on transitioning the codebase to ARC until a majority of developers have made the switch themselves. This decision is made in the hopes of not only maximizing compatibility of the library, but to keep the codebase accessible to programmers who are not yet familiar with ARC. Rather than duplicating work across branching, or complicating matters with pre-processor macros, AFNetworking will make the transition all at once, which will be tagged as a new major release. We expect to make this transition sometime in early 2012.
 
+## How do I generate documentation?
+
+Docsets can be generated from the AFNetworking source code using [appledoc](http://gentlebytes.com/appledoc/). Install `appledoc`, and in the root AFNetworking project directory, enter the following command:
+
+```shell
+$ appledoc --project-name="AFNetworking" --project-company="AFNetworking" --company-id="com.afnetworking.afnetworking" AFNetworking/*.h
+```
+
 ## How is AFNetworking affected by Gowalla's acquisition?
 
 **AFNetworking will continue to be released and actively maintained by its creators and contributors under the MIT License.** 
