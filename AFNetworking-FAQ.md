@@ -97,7 +97,7 @@ Use [NSURLProtocol](https://developer.apple.com/library/mac/#documentation/Cocoa
 
 ## Is AFNetworking compatible with [ARC](http://clang.llvm.org/docs/AutomaticReferenceCounting.html)?
 
-Yes--projects with Automatic Reference Counting (ARC) enabled can use AFNetworking. However, since AFNetworking's codebase does not yet use ARC, you will need to add compiler flags to get everything working. In Xcode, go to your active target and select the "Build Phases" tab. In the "Compiler Flags" column, set `-fno-objc-arc` for each of the AFNetworking source files.
+Yes--AFNetworking uses ARC in the master branch as of September 14, 2012. Non-ARC builds are available in 0.10.x releases.
 
 ## When will AFNetworking transition to ARC?
 
