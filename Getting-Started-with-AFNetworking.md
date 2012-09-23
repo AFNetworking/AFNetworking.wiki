@@ -12,6 +12,8 @@ Once the download has finished, unarchive the zip file and open the resulting di
 
 ## Step 2: Add AFNetworking to Your Project
 
+> Instead of adding the source files directly to your project, you may want to consider using [CocoaPods](http://cocoapods.org) to manage your dependencies. Follow the instructions on the CocoaPods site to install the gem, and specify AFNetworking as a dependency in your `Podfile` with `pod 'AFNetworking', '1.0'`.
+
 Once we have the latest version of AFNetworking, we're ready to add it to our project.
 
 An Xcode project file organizes your source code files and manages the settings needed to build and distribute your app. When you open your project, you should see an Xcode workspace, with a toolbar across the top, a directory listing on the left, and an editor next to it on the right.
@@ -38,11 +40,9 @@ Now that our project is all set up with AFNetworking, let's try building the pro
 
 If everything builds alright, feel free to skip to Step 4.
 
-If you get a bunch of errors, it's probably because your project  uses Automatic Reference Counting, or ARC for memory management.  This isn't a huge problem, but it does means is that we need to add a compiler flag to let Xcode know not to use ARC when compiling AFNetworking files.
-
-![Xcode Build Failure](https://github.com/AFNetworking/AFNetworking/wiki/images/getting-started-figure-3.png "Xcode Build Failure")
-
 ### Configuring AFNetworking in ARC Projects
+
+> **Important** As of version [1.0RC2](https://github.com/AFNetworking/AFNetworking/commit/c8380168f86d98922fc82799a9e81ac412d4a53a), or the master branch after September 14, 2012, AFNetworking uses ARC. The following instructions are unnecessary unless you are using a previous version, such as the latest 0.10.x release.
 
 At the root of your project navigator, at the very top, there will be a blue icon bearing the name of your project. Select that icon, and a special configuration view will appear in your editor.
 
