@@ -78,7 +78,11 @@ If you wanted to update a progress bar, you could set the respective progress bl
 
 ## How do I make streaming requests?
 
-All request operations have the `inputStream` and `outputStream` property. To download data as its sent from the server, set the `outputStream` property with an `NSOutputStream` object,  To upload the contents of one or many files, you can construct a streaming form body with `AFHTTPClient -multipartFormRequestWithMethod:path:parameters:constructingBodyWithBlock:`.
+All request operations have the `inputStream` and `outputStream` property. To download data as its sent from the server, set the `outputStream` property with an `NSOutputStream` object. All uploads using `AFHTTPClient -multipartFormRequestWithMethod:path:parameters:constructingBodyWithBlock:` are automatically streamed; you can alternatively set the `inputStream` yourself.
+
+## Why are some upload requests failing with the error "request body stream exhausted"? What does that mean, and how do I fix this?
+
+When uploading over a 3G or EDGE connection, requests may fail with "request body stream exhausted". Using `-throttleBandwidthWithPacketSize:delay:` your multipart form construction block, you can set a maximum packet size and delay according to the recommended values (`kAFUploadStream3GSuggestedPacketSize` and `kAFUploadStream3GSuggestedDelay`). This lowers the risk of the input stream exceeding its allocated bandwidth. Unfortunately, as of iOS 6, there is no definite way to distinguish between a 3G, EDGE, or LTE connection. As such, it is not recommended that you throttle bandwidth based solely on network reachability. Instead, you should consider checking for the "request body stream exhausted" in a failure block, and then retrying the request with throttled bandwidth.
 
 ## How do I wait for `completionBlock` to finish?
 
