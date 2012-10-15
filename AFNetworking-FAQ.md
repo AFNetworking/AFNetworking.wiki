@@ -40,9 +40,18 @@ operation.outputStream = [NSOutputStream outputStreamToFileAtPath:@"download.zip
 
 This is _especially_ useful when you're downloading anything relatively large (more than a few MB), since the contents of the file will be streamed directly to the file, rather than being stored in memory. 
 
-## How do I use gzip compression with AFNetworking?
+## I'm getting a a warning "SystemConfiguration framework not found in project", how do I fix this?
 
-AFNetworking does not include any mechanisms for gzip compression, but you can easily compress data manually or by using libraries like [Godzippa](https://github.com/mattt/Godzippa) (you will likely need to add the `zlib` library in your build target). Simply take the `HTTPBody` from a `NSMutableURLRequest`, compress the data, and re-set it before creating the operation using the request. Gzip decompression from server responses is already built into AFNetworking, as `NSURLConnection` will automatically decompress responses with the `Content-Encoding: gzip` HTTP header.
+AFNetworking has optional dependencies of the SystemConfiguration and CoreServices / MobileCoreServices frameworks. While they are not required to use AFNetworking, their inclusion turns on network reachability monitoring and file MIME type detection on uploaded files, respectively. Not including them triggers a compiler warning. To include these frameworks in your project, and silence these warnings, do the following two things:
+
+1. Go to the "Build Phases" tab for your project target
+2. Under "Link Binary with Libraries", click the `+` button and add `SystemConfiguration` as well as `MobileCoreServices` on iOS, or `CoreServices` on Mac OS X.
+3. In your precompiled headers file, `Prefix.pch`, add the following lines under `#import <Foundation/Foundation.h>`:
+
+```objective-c
+#import <SystemConfiguration/SystemConfiguration.h>
+#import <MobileCoreServices/MobileCoreServices.h> // or #import <CoreServices/CoreServices.h> for Mac OS X
+```
 
 ## How do I keep requests running in the background after the app has been dismissed?
 
@@ -69,7 +78,7 @@ If you wanted to update a progress bar, you could set the respective progress bl
 
 ## How do I make streaming requests?
 
-All request operations have the `inputStream` and `outputStream` property. To download data as its sent from the server, set the `outputStream` property with an `NSOutputStream` object,  To upload the contents of a file, for instance, by streaming it into the body of a request, set `inputStream` with an `NSInputStream` object. To stream multiple files in a given request, build a multipart form request, serialize to a temp file on disk, and stream that file.
+All request operations have the `inputStream` and `outputStream` property. To download data as its sent from the server, set the `outputStream` property with an `NSOutputStream` object,  To upload the contents of one or many files, you can construct a streaming form body with `AFHTTPClient -multipartFormRequestWithMethod:path:parameters:constructingBodyWithBlock:`.
 
 ## How do I wait for `completionBlock` to finish?
 
@@ -99,9 +108,9 @@ Use [NSURLProtocol](https://developer.apple.com/library/mac/#documentation/Cocoa
 
 Yes--AFNetworking uses ARC in the master branch as of September 14, 2012. Non-ARC builds are available in 0.10.x releases.
 
-## When will AFNetworking transition to ARC?
+## How do I use gzip compression with AFNetworking?
 
-We are holding off on transitioning the codebase to ARC until a majority of developers have made the switch themselves. This decision is made in the hopes of not only maximizing compatibility of the library, but to keep the codebase accessible to programmers who are not yet familiar with ARC. Rather than duplicating work across branching, or complicating matters with pre-processor macros, AFNetworking will make the transition all at once, which will be tagged as a new major release. We expect to make this transition sometime in early 2012.
+AFNetworking does not include any mechanisms for gzip compression, but you can easily compress data manually or by using libraries like [Godzippa](https://github.com/mattt/Godzippa) (you will likely need to add the `zlib` library in your build target). Simply take the `HTTPBody` from a `NSMutableURLRequest`, compress the data, and re-set it before creating the operation using the request. Gzip decompression from server responses is already built into AFNetworking, as `NSURLConnection` will automatically decompress responses with the `Content-Encoding: gzip` HTTP header.
 
 ## How do I generate documentation?
 
