@@ -119,7 +119,7 @@ Here are some guidelines on how best to use `AFHTTPClient`:
 - If you need to send request parameters as JSON, simply set the `parameterEncoding` property to `AFJSONParameterEncoding`.
 - If you need to configure or hold a reference to a request operation before it's enqueued into the client's operation queue, use `-HTTPRequestOperationWithRequest:success:failure`. Likewise with the URL request object, use `requestWithMethod:path:parameters`.
 
-A good example of an `AFHTTPClient` subclass can be found in the example project: `AFTwitterAPIClient`. Use it as a starting point for your own client.
+A good example of an `AFHTTPClient` subclass can be found in the example project: `AFAppDotNetAPIClient`. Use it as a starting point for your own client.
 
 ## Next Steps
 
