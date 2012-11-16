@@ -2,11 +2,14 @@ Beyond the AFNetworking core lies a constellation of libraries shared by the com
 
 ## Official
 
+- [AFIncrementalStore](https://github.com/AFNetworking/AFIncrementalStore) - Core Data Persistence with AFNetworking
 - [AFOAuth2Client](https://github.com/AFNetworking/AFOAuth2Client) - Client for [OAuth 2 Authentication](http://oauth.net/2/)
 - [AFAmazonS3Client](https://github.com/AFNetworking/AFAmazonS3Client) - Client for the [Amazon S3 API](http://aws.amazon.com/s3/)
 - [AFKissXMLRequestOperation](https://github.com/AFNetworking/AFKissXMLRequestOperation) - Extension for [KissXML](https://github.com/robbiehanson/KissXML)
+- [AFUrbanAirshipClient](https://github.com/AFNetworking/AFUrbanAirshipClient) - Client for Registering and Unregistering Devices with Urban Airship
 - [AFCollectionJSONRequestOperation](https://github.com/AFNetworking/AFCollectionJSONRequestOperation) - Extension for [Collection+JSON Hypermedia](http://www.amundsen.com/media-types/collection/)
 - [AFHTTPRequestOperationLogger](https://github.com/AFNetworking/AFHTTPRequestOperationLogger) - Extension for HTTP Request Logging
+- [Xcode Project Templates](https://github.com/AFNetworking/Xcode-Project-Templates) - New Project Template for AFNetworking, AFIncrementalStore, and CocoaPods. 
 
 ## Third-Party
 
