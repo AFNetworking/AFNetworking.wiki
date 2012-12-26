@@ -13,11 +13,12 @@ Beyond the AFNetworking core lies a constellation of libraries shared by the com
 
 ## Third-Party
 
-- [RestKit](https://github.com/RestKit/RestKit) - Framework for consuming and modeling RESTful web resources on iOS and OS X (uses AFNetworking as of version 0.20.0)
 - [AFOAuth1Client](https://github.com/mattt/AFOAuth1Client) - Client for [OAuth 1.0a Authentication](http://oauth.net/core/1.0a/)
 - [AFDownloadRequestOperation](https://github.com/steipete/AFDownloadRequestOperation) - A progressive download operation class that supports pausing / resuming.
-- [AFNetwork-JSON-RPC-Client](https://github.com/wiistriker/AFNetwork-JSON-RPC-Client) - Client for [JSON-RPC](http://json-rpc.org/)
-- [KHGravatar](https://github.com/kcharwood/KHGravatar) - `UIImageView` Category for Fetching Gravatar Images by Email Address.
-- [KGTouchXMLRequestOperation](https://github.com/kgutteridge/KGTouchXMLRequestOperation) - Extension for [TouchXML](https://github.com/TouchCode/TouchXML)
 - [AFGDataXMLRequestOperation](https://github.com/graetzer/AFGDataXMLRequestOperation) - Extension for GDataXML
+- [AFNetwork-JSON-RPC-Client](https://github.com/wiistriker/AFNetwork-JSON-RPC-Client) - Client for [JSON-RPC](http://json-rpc.org/)
+- [AFNetworking-ProxyQueue](https://github.com/mystcolor/AFNetworking-ProxyQueue) - Extension for multiple operation queues
 - [BlockRSSParser](https://github.com/tiboll/BlockRSSParser) - RSS Parser
+- [KGTouchXMLRequestOperation](https://github.com/kgutteridge/KGTouchXMLRequestOperation) - Extension for [TouchXML](https://github.com/TouchCode/TouchXML)
+- [KHGravatar](https://github.com/kcharwood/KHGravatar) - `UIImageView` Category for Fetching Gravatar Images by Email Address.
+- [RestKit](https://github.com/RestKit/RestKit) - Framework for consuming and modeling RESTful web resources on iOS and OS X (uses AFNetworking as of version 0.20.0)
