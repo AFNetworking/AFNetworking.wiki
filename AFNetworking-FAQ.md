@@ -1,5 +1,3 @@
-<!-- --- title: AFNetworking FAQ -->
-
 ## Why not just use NSURLConnection?
 
 While `NSURLConnection` provides `+sendAsynchronousRequest:queue:completionHandler:` and `+sendSynchronousRequest:returningResponse:error:`, there are many benefits to using AFNetworking:
