@@ -53,6 +53,18 @@ AFNetworking has optional dependencies of the SystemConfiguration and CoreServic
 #import <MobileCoreServices/MobileCoreServices.h> // or #import <CoreServices/CoreServices.h> for Mac OS X
 ```
 
+## Why don't AFHTTPClient's `-getPath:...`, et al. return the operation instead of `void`?
+
+`-getPath:parameters:success:failure:`, and all of the variations for the different HTTP request methods are convenience methods for the following:
+
+- Create an `NSMutableURLRequest` with `-requestWithMethod:path:parameters:`
+- Use that `NSMutableURLRequest` to create an `AFHTTPRequestOperation` using `-HTTPRequestOperationWithRequest:success:failure:`
+- Add that operation in the client's operation queue with `-enqueueHTTPRequestOperation:`
+
+By the time it has been added to the operation queue, it is too late to reliably change its state, as it may already be started--a race condition. That is to say, if `-getPath:parameters:success:failure:` were to return the `AFHTTPRequestOperation` object that was just created and enqueued, any changes made to it may not take effect if the operation queue already started the operation.
+
+In the occasion that you _do_ want to further customize the request or operation before it is started, or want a reference to keep around in order to potentially cancel the operation later, you are advised to use the decomposed three-line equivalent of the convenience method instead.
+
 ## How do I keep requests running in the background after the app has been dismissed?
 
 As of AFNetworking 1.0RC1, `AFURLConnectionOperation` has a `setShouldExecuteAsBackgroundTaskWithExpirationHandler:` method that can be used to have operations continue when an app is dismissed and enters the background:
