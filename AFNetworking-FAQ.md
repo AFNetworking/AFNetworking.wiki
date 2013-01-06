@@ -116,7 +116,9 @@ Yes--AFNetworking uses ARC in the master branch as of September 14, 2012. Non-AR
 
 ## How do I use gzip compression with AFNetworking?
 
-AFNetworking does not include any mechanisms for gzip compression, but you can easily compress data manually or by using libraries like [Godzippa](https://github.com/mattt/Godzippa) (you will likely need to add the `zlib` library in your build target). Simply take the `HTTPBody` from a `NSMutableURLRequest`, compress the data, and re-set it before creating the operation using the request. Gzip decompression from server responses is already built into AFNetworking, as `NSURLConnection` will automatically decompress responses with the `Content-Encoding: gzip` HTTP header.
+Gzip decompression from server responses is already built into AFNetworking, as `NSURLConnection` will automatically decompress responses with the `Content-Encoding: gzip` HTTP header. (If you are connecting to a webservice powered by Google App Engine, [you may need to set your `User-Agent` header to `gzip` as well](https://developers.google.com/appengine/kb/general#compression))
+
+AFNetworking does not include any mechanisms for gzip compression of request bodies, but you can easily compress data manually or by using libraries like [Godzippa](https://github.com/mattt/Godzippa) (you will likely need to add the `zlib` library in your build target). Simply take the `HTTPBody` from a `NSMutableURLRequest`, compress the data, and re-set it before creating the operation using the request.
 
 ## How do I generate documentation?
 
