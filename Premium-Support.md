@@ -1,4 +1,4 @@
-Premium support for AFNetworking is available to companies and individuals on an hourly basis. Initial consultations are 
+Premium support for AFNetworking is available to companies and individuals on an hourly basis starting at $200/hour. Initial consultations are provided free-of-charge.
 
 AFNetworking's core contributors are available to help you with your iOS or Mac OS X project, including: 
 
