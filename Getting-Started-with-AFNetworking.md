@@ -38,22 +38,6 @@ Finally, click "Add". A new "AFNetworking" group will have been added to your pr
 
 Now that our project is all set up with AFNetworking, let's try building the project. Select "Project > Build", or use its keyboard shortcut, `⌘B`.
 
-If everything builds alright, feel free to skip to Step 4.
-
-### Configuring AFNetworking in ARC Projects
-
-> **Important** As of version [1.0RC2](https://github.com/AFNetworking/AFNetworking/commit/c8380168f86d98922fc82799a9e81ac412d4a53a), or the master branch after September 14, 2012, AFNetworking uses ARC. The following instructions are unnecessary unless you are using a previous version, such as the latest 0.10.x release.
-
-At the root of your project navigator, at the very top, there will be a blue icon bearing the name of your project. Select that icon, and a special configuration view will appear in your editor.
-
-On the left side of the configuration view, select the target icon. There will be 5 tabs along the top of the view; select "Build Phases".
-
-Under "Build Phases", click the disclosure arrow for "Compile Sources". For all of the files in AFNetworking (you should see "…in AFNetworking" in light gray at the end of the filename), double click or press enter and add the following compiler flag: `-fno-objc-arc`.
-
-![Xcode Compiler Flags](https://github.com/AFNetworking/AFNetworking/wiki/images/getting-started-figure-4.png "Xcode Compiler Flags")
-
-Once you've done that for each AFNetworking source file, try to build the project again. If all goes well, the project should now compile.
-
 ## Step 4: Dive In!
 
 At this point, everything's in place for you to start using AFNetworking. Just `#import` the headers for the classes you need and get to it!
