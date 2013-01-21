@@ -3,6 +3,7 @@ Beyond the AFNetworking core lies a constellation of libraries shared by the com
 ## Official
 
 - [AFIncrementalStore](https://github.com/AFNetworking/AFIncrementalStore) - Core Data Persistence with AFNetworking
+- [AFOAuth1Client](https://github.com/AFNetworking/AFOAuth1Client) - Client for [OAuth 1.0a Authentication](http://oauth.net/core/1.0a/)
 - [AFOAuth2Client](https://github.com/AFNetworking/AFOAuth2Client) - Client for [OAuth 2 Authentication](http://oauth.net/2/)
 - [AFAmazonS3Client](https://github.com/AFNetworking/AFAmazonS3Client) - Client for the [Amazon S3 API](http://aws.amazon.com/s3/)
 - [AFKissXMLRequestOperation](https://github.com/AFNetworking/AFKissXMLRequestOperation) - Extension for [KissXML](https://github.com/robbiehanson/KissXML)
@@ -14,7 +15,7 @@ Beyond the AFNetworking core lies a constellation of libraries shared by the com
 
 ## Third-Party
 
-- [AFOAuth1Client](https://github.com/mattt/AFOAuth1Client) - Client for [OAuth 1.0a Authentication](http://oauth.net/core/1.0a/)
+- [AFCSVRequestOperation](https://github.com/acerbetti/AFCSVRequestOperation) - Extension for CSV
 - [AFDownloadRequestOperation](https://github.com/steipete/AFDownloadRequestOperation) - A progressive download operation class that supports pausing / resuming.
 - [AFGDataXMLRequestOperation](https://github.com/graetzer/AFGDataXMLRequestOperation) - Extension for GDataXML
 - [AFNetwork-JSON-RPC-Client](https://github.com/wiistriker/AFNetwork-JSON-RPC-Client) - Client for [JSON-RPC](http://json-rpc.org/)
