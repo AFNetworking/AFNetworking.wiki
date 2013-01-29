@@ -15,8 +15,9 @@ Beyond the AFNetworking core lies a constellation of libraries shared by the com
 
 ## Third-Party
 
+- [AFCalendarRequestOperation](https://github.com/jerolimov/AFCalendarRequestOperation) - Extension for downloading and parsing iCalendar files
 - [AFCSVRequestOperation](https://github.com/acerbetti/AFCSVRequestOperation) - Extension for CSV
-- [AFDownloadRequestOperation](https://github.com/steipete/AFDownloadRequestOperation) - A progressive download operation class that supports pausing / resuming.
+- [AFDownloadRequestOperation](https://github.com/steipete/AFDownloadRequestOperation) - A progressive download operation class that supports pausing / resuming
 - [AFGDataXMLRequestOperation](https://github.com/graetzer/AFGDataXMLRequestOperation) - Extension for GDataXML
 - [AFHARchiver](https://github.com/mutualmobile/AFHARchiver) - Extension to generate HTTP Archive (HAR) files of network requests
 - [AFNetwork-JSON-RPC-Client](https://github.com/wiistriker/AFNetwork-JSON-RPC-Client) - Client for [JSON-RPC](http://json-rpc.org/)
