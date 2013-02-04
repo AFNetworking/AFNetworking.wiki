@@ -27,4 +27,7 @@ Beyond the AFNetworking core lies a constellation of libraries shared by the com
 - [JJAFAcceleratedDownloadRequestOperation](https://github.com/jnjosh/JJAFAcceleratedDownloadRequestOperation) - Extension for accelerated and resumable downloads
 - [KGTouchXMLRequestOperation](https://github.com/kgutteridge/KGTouchXMLRequestOperation) - Extension for [TouchXML](https://github.com/TouchCode/TouchXML)
 - [KHGravatar](https://github.com/kcharwood/KHGravatar) - `UIImageView` Category for Fetching Gravatar Images by Email Address
+
+## Frameworks Built on AFNetworking
+- [NimbusKit](http://nimbuskit.info) - Framework that provides well-documented, modular components that solve a number of common iOS software requirements.
 - [RestKit](https://github.com/RestKit/RestKit) - Framework for consuming and modeling RESTful web resources on iOS and OS X (uses AFNetworking as of version 0.20.0)
