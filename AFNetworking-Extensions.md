@@ -20,6 +20,7 @@ Beyond the AFNetworking core lies a constellation of libraries shared by the com
 - [AFDownloadRequestOperation](https://github.com/steipete/AFDownloadRequestOperation) - A progressive download operation class that supports pausing / resuming
 - [AFGDataXMLRequestOperation](https://github.com/graetzer/AFGDataXMLRequestOperation) - Extension for GDataXML
 - [AFHARchiver](https://github.com/mutualmobile/AFHARchiver) - Extension to generate HTTP Archive (HAR) files of network requests
+- [AFHTTPClientLogger](https://github.com/jparise/AFHTTPClientLogger) - Extension for `AFHTTPRequestOperationLogger` to scope operations to `AFHTTPClient` instances 
 - [AFNetwork-JSON-RPC-Client](https://github.com/wiistriker/AFNetwork-JSON-RPC-Client) - Client for [JSON-RPC](http://json-rpc.org/)
 - [AFNetworking-ProxyQueue](https://github.com/mystcolor/AFNetworking-ProxyQueue) - Extension for multiple operation queues
 - [AFURLConnectionByteSpeedMeasure](https://github.com/OliverLetterer/AFURLConnectionByteSpeedMeasure) - Extension that measures connection speed and estimates completion time.
