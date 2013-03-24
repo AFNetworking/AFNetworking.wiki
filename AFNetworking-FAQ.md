@@ -8,6 +8,7 @@ While `NSURLConnection` provides `+sendAsynchronousRequest:queue:completionHandl
 - AFNetworking includes media-specific request operations that transform `NSData` into more useable formats, like JSON, XML, images, and property lists.
 - `AFHTTPClient` provides a convenient interface to interact with web services, including default headers, authentication, network reachability monitoring, batched operations, query string parameter serialization, and multipart form requests.
 - `UIImageView+AFNetworking` adds a convenient way to asynchronously loads images.
+- `AFURLRequestOperation` sends notifications on start and completion, which can be used to automatically show/hide the network activity indicator in the status bar, or log requests with [`AFHTTPRequestOperationLogger`](https://github.com/AFNetworking/AFHTTPRequestOperationLogger)
 
 ## Does AFNetworking have any caching mechanisms built-in?
 
@@ -114,7 +115,11 @@ Use `AFHTTPClient -enqueueBatchOfHTTPRequestOperationsWithRequests:progressBlock
 
 ## Can I use AFNetworking for OAuth?
 
-Yes. Check out [AFOAuth2Client](https://github.com/AFNetworking/AFOAuth2Client).
+Yes. Check out [AFOAuth1Client](https://github.com/AFNetworking/AFOAuth1Client) or [AFOAuth2Client](https://github.com/AFNetworking/AFOAuth2Client).
+
+## How do use credentials for image requests in `UIImageView`?
+
+Credentials are generally stored in `NSURLRequest`, either as an HTTP request `Authorization` header, or by virtue of having cookies enabled for the request. An easy way to use the credentials of a shared `AFHTTPClient` in image requests would be to define a `UIImageView` category in your `AFHTTPClient` subclass, which defines an instance method along the lines of `-setImageUsingSharedCredentialsWithURL:placeholderImage:`, which would use the shared client to generate the `NSURLRequest`, which can then be passed to `-setImageWithRequest:placeholder:success:failure:`.
 
 ## What's the best way to test/mock network requests with AFNetworking?
 
