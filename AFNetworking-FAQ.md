@@ -9,6 +9,7 @@ While `NSURLConnection` provides `+sendAsynchronousRequest:queue:completionHandl
 - `AFHTTPClient` provides a convenient interface to interact with web services, including default headers, authentication, network reachability monitoring, batched operations, query string parameter serialization, and multipart form requests.
 - `UIImageView+AFNetworking` adds a convenient way to asynchronously loads images.
 - `AFURLRequestOperation` sends notifications on start and completion, which can be used to automatically show/hide the network activity indicator in the status bar, or log requests with [`AFHTTPRequestOperationLogger`](https://github.com/AFNetworking/AFHTTPRequestOperationLogger)
+- AFNetworking has a [vast ecosystem of official and 3rd-party extensions](https://github.com/AFNetworking/AFNetworking/wiki/AFNetworking-Extensions) for everything from OAuth and Amazon S3 to JSON-RPC and custom media types.
 
 ## Does AFNetworking have any caching mechanisms built-in?
 
