@@ -24,6 +24,7 @@ Beyond the AFNetworking core lies a constellation of libraries shared by the com
 - [AFNetwork-JSON-RPC-Client](https://github.com/wiistriker/AFNetwork-JSON-RPC-Client) - Client for [JSON-RPC](http://json-rpc.org/)
 - [AFNetworking-ProxyQueue](https://github.com/mystcolor/AFNetworking-ProxyQueue) - Extension for multiple operation queues
 - [AFURLConnectionByteSpeedMeasure](https://github.com/OliverLetterer/AFURLConnectionByteSpeedMeasure) - Extension that measures connection speed and estimates completion time.
+- [AFXAuthClient](https://github.com/romaonthego/AFXAuthClient) - Client for XAuth Authentication
 - [BlockRSSParser](https://github.com/tiboll/BlockRSSParser) - RSS Parser
 - [JJAFAcceleratedDownloadRequestOperation](https://github.com/jnjosh/JJAFAcceleratedDownloadRequestOperation) - Extension for accelerated and resumable downloads
 - [KGTouchXMLRequestOperation](https://github.com/kgutteridge/KGTouchXMLRequestOperation) - Extension for [TouchXML](https://github.com/TouchCode/TouchXML)
