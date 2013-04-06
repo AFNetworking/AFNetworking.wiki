@@ -26,7 +26,7 @@ To create the request object, you would do something like:
 ``` objective-c
 NSData *imageData = UIImagePNGRepresentation(image);
 NSURLRequest *request = [client multipartFormRequestWithMethod:@"POST" path:@"/upload" parameters:nil constructingBodyWithBlock: ^(id <AFMultipartFormData> formData) {
-  [formData appendPartWithFileData:imageData mimeType:@"image/png" name:@"avatar"];
+  [formData appendPartWithFileData:imageData name:@"avatar" fileName:@"avatar.png" mimeType:@"image/png"];
 }];
 ```
 
