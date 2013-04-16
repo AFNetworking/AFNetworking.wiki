@@ -12,7 +12,7 @@ Once the download has finished, unarchive the zip file and open the resulting di
 
 ## Step 2: Add AFNetworking to Your Project
 
-> Instead of adding the source files directly to your project, you may want to consider using [CocoaPods](http://cocoapods.org) to manage your dependencies. Follow the instructions on the CocoaPods site to install the gem, and specify AFNetworking as a dependency in your `Podfile` with `pod 'AFNetworking', '1.0'`.
+> Instead of adding the source files directly to your project, you may want to consider using [CocoaPods](http://cocoapods.org) to manage your dependencies. Follow the instructions on the CocoaPods site to install the gem, and specify AFNetworking as a dependency in your `Podfile` with `pod 'AFNetworking', '~> 1.2'`.
 
 Once we have the latest version of AFNetworking, we're ready to add it to our project.
 
