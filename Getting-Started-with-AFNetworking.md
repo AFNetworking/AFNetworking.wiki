@@ -107,4 +107,4 @@ A good example of an `AFHTTPClient` subclass can be found in the example project
 
 ## Next Steps
 
-You can find even more articles like this one [on the wiki](https://github.com/AFNetworking/AFNetworking/wiki). You'll also want to keep a [link to the documentation](http://afnetworking.github.com/AFNetworking/) handy while you're working on your app.
+You can find even more articles like this one [on the wiki](https://github.com/AFNetworking/AFNetworking/wiki). You'll also want to keep a [link to the documentation](http://cocoadocs.org/docsets/AFNetworking/) handy while you're working on your app.
