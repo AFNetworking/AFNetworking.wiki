@@ -27,6 +27,7 @@ Beyond the AFNetworking core lies a constellation of libraries shared by the com
 - [AFURLConnectionByteSpeedMeasure](https://github.com/OliverLetterer/AFURLConnectionByteSpeedMeasure) - Extension that measures connection speed and estimates completion time.
 - [AFXAuthClient](https://github.com/romaonthego/AFXAuthClient) - Client for XAuth Authentication
 - [BlockRSSParser](https://github.com/tiboll/BlockRSSParser) - RSS Parser
+- [DZWebDAVClient](https://github.com/zwaldowski/DZWebDAVClient) - Client for WebDAV 
 - [JJAFAcceleratedDownloadRequestOperation](https://github.com/jnjosh/JJAFAcceleratedDownloadRequestOperation) - Extension for accelerated and resumable downloads
 - [KGTouchXMLRequestOperation](https://github.com/kgutteridge/KGTouchXMLRequestOperation) - Extension for [TouchXML](https://github.com/TouchCode/TouchXML)
 - [KHGravatar](https://github.com/kcharwood/KHGravatar) - `UIImageView` Category for Fetching Gravatar Images by Email Address
