@@ -33,10 +33,6 @@ From now on, be sure to always open the generated Xcode workspace (`.xcworkspace
 
     $ open App.xcworkspace
 
-## Step 3: Check That Everything Is Working
-
-Now that our project is all set up with AFNetworking, let's try building the project. Select "Project > Build", or use its keyboard shortcut, `⌘B`.
-
 ## Step 4: Dive In!
 
 At this point, everything's in place for you to start using AFNetworking. Just `#import` the headers for the classes you need and get to it!
