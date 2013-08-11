@@ -1,38 +1,37 @@
 This is a guide to help developers get up to speed with AFNetworking. It is geared primarily towards anyone who is new to Mac or iOS development, or has not worked extensively with 3rd-party libraries before.
 
-These step-by-step instructions are written for Xcode 4.2, using either the iOS 5 or Mac OS 10.7 SDK. If you are using a previous version of Xcode, you may want to update before  starting.
+These step-by-step instructions are written for Xcode 4.2, using either the iOS 5 or Mac OS 10.7 SDK. If you are using a previous version of Xcode, you may want to update before starting.
 
-## Step 1: Download AFNetworking
+> For an even easier way to get started with AFNetworking in a new project, check out the [AFNetworking Xcode Project Template](https://github.com/AFNetworking/Xcode-Project-Templates).
 
-First, we need to download the latest source code from the [AFNetworking repository](http://github.com/AFNetworking/AFNetworking/).
+## Step 1: Download CocoaPods
 
-**[Click here to download AFNetworking in a zip archive](https://github.com/AFNetworking/AFNetworking/zipball/master)**
+[CocoaPods](http://cocoapods.org) is a dependency manager for Objective-C, which automates and simplifies the process of using 3rd-party libraries like AFNetworking in your projects.
 
-Once the download has finished, unarchive the zip file and open the resulting directory. The folder we'll be interested in later is named "AFNetworking", but hold off on doing anything with that for a moment.
+CocoaPods is distributed as a ruby gem, and is installed by running the following commands in Terminal.app:
 
-## Step 2: Add AFNetworking to Your Project
+    $ sudo gem install cocoapods
+    $ pod setup
 
-> Instead of adding the source files directly to your project, you may want to consider using [CocoaPods](http://cocoapods.org) to manage your dependencies. Follow the instructions on the CocoaPods site to install the gem, and specify AFNetworking as a dependency in your `Podfile` with `pod 'AFNetworking', '~> 1.3'`.
+> Depending on your Ruby installation, you may not have to run as `sudo` to install the cocoapods gem.
 
-Once we have the latest version of AFNetworking, we're ready to add it to our project.
+## Step 2: Create a Podfile
 
-An Xcode project file organizes your source code files and manages the settings needed to build and distribute your app. When you open your project, you should see an Xcode workspace, with a toolbar across the top, a directory listing on the left, and an editor next to it on the right.
+Project dependencies to be managed by CocoaPods are specified in a file called `Podfile`. Create this file in the same directory as your Xcode project (`.xcodeproj`) file:
 
-For now, we're interested in the directory listing on the left. If you don't see a list of files, go to "View > Navigators > Show Project Navigator", or use its keyboard shortcut, `⌘1`.
+    $ edit Podfile
+    platform :ios, '5.0'
+    pod 'AFNetworking', '~> 1.3.2'
 
-![Xcode Project Navigator](https://github.com/AFNetworking/AFNetworking/wiki/images/getting-started-figure-1.png "Xcode Project Navigator")
+## Step 3: Install Dependencies
 
-Now, go to "File > Add Files to '(Project Name)…'". You will be presented with a dialog sheet with a file browser and a few other controls. In the file browser, go to that unarchived folder from the code we downloaded a few minutes ago, and select that "AFNetworking" folder (be sure to select the folder itself, rather than any the files in the directory). 
+Now you can install the dependencies in your project:
 
-![Xcode Add Files ](https://github.com/AFNetworking/AFNetworking/wiki/images/getting-started-figure-2.png "Xcode Add Files")
+    $ pod install
 
-Check that the options below the file browser are as follows:
+From now on, be sure to always open the generated Xcode workspace (`.xcworkspace`) instead of the project file when building your project:
 
-- **Destination**     ☑   Copy items into destination group's folder (if needed) [Checked]
-- **Folders**         ◉   Create Groups for any added folders [Top Item Selected]
-- **Add to Targets**  ☑   (Project Name) [All Targets Selected]
-
-Finally, click "Add". A new "AFNetworking" group will have been added to your project, which corresponds to the folder that is now in your project directory.
+    $ open App.xcworkspace
 
 ## Step 3: Check That Everything Is Working
 
@@ -46,7 +45,7 @@ Don't know where to start, exactly? Well, that really depends on what your app d
 
 ### Download and Parse JSON
 
-[`AFJSONRequestOperation`](http://afnetworking.github.com/AFNetworking/Classes/AFJSONRequestOperation.html) is the perfect tool for this job. All you need to do is ask it for a particular URL, and it'll give you JSON when it's done:
+[`AFJSONRequestOperation`](http://cocoadocs.org/docsets/AFNetworking/1.3.2/Classes/AFJSONRequestOperation.html) is the perfect tool for this job. All you need to do is ask it for a particular URL, and it'll give you JSON when it's done:
 
 ``` objective-c
 NSURL *url = [NSURL URLWithString:@"http://httpbin.org/ip"];
@@ -61,9 +60,9 @@ AFJSONRequestOperation *operation = [AFJSONRequestOperation JSONRequestOperation
 
 First, we construct an `NSURL` object and construct an `NSURLRequest` object from it. `NSURLRequest` encapsulates pretty much everything there is for an HTTP request, including url, method (`GET`, `POST`, `PUT`, `DELETE`, etc.), headers, and the body.
 
-We then pass that url request object into `AFJSONRequestOperation  +JSONRequestOperationWithRequest:success:failure`. 
+We then pass that url request object into `AFJSONRequestOperation  +JSONRequestOperationWithRequest:success:failure`.
 
-The `success` and `failure` parameters take block arguments. Blocks are a relatively new and complex feature in Objective-C, so if you're unfamiliar with them, think about [reading up on them](http://developer.apple.com/library/ios/#documentation/cocoa/Conceptual/Blocks/Articles/00_Introduction.html). Blocks are objects that contain a specified behavior--code that can be executed later. 
+The `success` and `failure` parameters take block arguments. Blocks are a relatively new and complex feature in Objective-C, so if you're unfamiliar with them, think about [reading up on them](http://developer.apple.com/library/ios/#documentation/cocoa/Conceptual/Blocks/Articles/00_Introduction.html). Blocks are objects that contain a specified behavior--code that can be executed later.
 
 In the case of our `success` and `failure` callback blocks, we're specifying what should happen _after_ the request finishes. The request happens in the background, without locking up or slowing down the app. Depending on whether the response from the server indicates success (e.g. `200` status code and JSON `Content-Type`), or failure (e.g. `404` status code or unknown MIME type), the code in the corresponding block will be executed.
 
@@ -73,7 +72,7 @@ After constructing the operation object, we have to start it somehow. In the exa
 
 Another option would be to take advantage of the fact that `AFJSONRequestOperation`, like all of the request operations in AFNetworking, is a subclass of [`NSOperation`](http://developer.apple.com/library/mac/#documentation/Cocoa/Reference/NSOperation_class/Reference/Reference.html). In combination with [NSOperationQueue](http://developer.apple.com/library/mac/#documentation/Cocoa/Reference/NSOperationQueue_class/Reference/Reference.html), you can easily have several requests running concurrently (you have the ability to setting a maximum number of operations to run concurrently to keep your network from getting bogged down).
 
-One last note: in addition to JSON, AFNetworking has a handful of request operations that download data and automatically convert it to things like [XML](http://afnetworking.github.com/AFNetworking/Classes/AFXMLRequestOperation.html), [Images](http://afnetworking.github.com/AFNetworking/Classes/AFImageRequestOperation.html), and Property Lists (http://afnetworking.github.com/AFNetworking/Classes/AFPropertyListRequestOperation.html).
+One last note: in addition to JSON, AFNetworking has a handful of request operations that download data and automatically convert it to things like [XML](http://cocoadocs.org/docsets/AFNetworking/1.3.2/Classes/AFXMLRequestOperation.html), [Images](http://cocoadocs.org/docsets/AFNetworking/1.3.2/Classes/AFImageRequestOperation.html), and Property Lists (http://cocoadocs.org/docsets/AFNetworking/1.3.2/Classes/AFPropertyListRequestOperation.html).
 
 ### Download and Display Images
 
@@ -91,7 +90,7 @@ Use this anytime you need to load a remote image from the server.
 
 Chances are pretty good that most if not all of the network requests you make are to a single API or web service, like a Rails or Sinatra backend.
 
-If your app talks to a server backend (or a few different ones), then you'll _love_ [`AFHTTPClient`](http://afnetworking.github.com/AFNetworking/Classes/AFHTTPClient.html).
+If your app talks to a server backend (or a few different ones), then you'll _love_ [`AFHTTPClient`](http://cocoadocs.org/docsets/AFNetworking/1.3.2/Classes/AFHTTPClient.html).
 
 `AFHTTPClient` has everything you need for talking to a web API. It stores a base URL, which you can request relative paths to (e.g. base URL: `http://example.com` + relative path: `/users` = `http://example.com/users`). You can store a common set of header for things like authentication, content type, and language preferences, which will be added to any request you make with the client. Best of all, it will even automatically figure out how to parse your server response, so JSON requests give you JSON objects, XML requests give you parser objects, etc.
 
@@ -99,7 +98,7 @@ Here are some guidelines on how best to use `AFHTTPClient`:
 
 - Create a subclass for each service endpoint you hit. For instance, if you're writing a social network aggregator, you might want a client for Twitter, one for Facebook, another for Instragram, and so on.
 - In HTTP client subclasses, create a class method that returns a shared [singleton instance](http://en.wikipedia.org/wiki/Singleton_pattern). This way, you can configure and use a single client to use throughout the entire app.
-- Want to upload a file? Check out `-multipartFormRequestWithMethod:path:parameters:constructingBodyWithBlock:`. In the block, send the multipart form data builder `-appendPartWithFileData:name:fileName:mimeType:`
+- Want to upload a file? Check out `-multipartFormRequestWithMethod:path:parameters:constructingBodyWithBlock:`. In the block, send the multi-part form data builder `-appendPartWithFileData:name:fileName:mimeType:`
 - If you need to send request parameters as JSON, simply set the `parameterEncoding` property to `AFJSONParameterEncoding`.
 - If you need to configure or hold a reference to a request operation before it's enqueued into the client's operation queue, use `-HTTPRequestOperationWithRequest:success:failure`. Likewise with the URL request object, use `requestWithMethod:path:parameters`.
 
