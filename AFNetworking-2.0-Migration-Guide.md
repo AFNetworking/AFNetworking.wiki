@@ -40,7 +40,31 @@ In 2.0, `AFHTTPClient` adds `requestSerializer` and `responseSerializer` propert
 
 `responseSerializer` is responsible for serializing a response and its associated data into a response object, or generating an error if the response is invalid. Serialization occurs in the completion block of request operations and session tasks.
 
-Response serializers can also be chained, using `AFCompoundSerializer`. Compound serializers consult each component serializer in order, until it finds one that successfully performs `responseObjectForResponse:data:error:` without generating an error. If a request operation or task, for example, wanted to be able to handle both JSON and XML responses using a single code path, this can be accomplished by setting a compound serializer with XML and JSON serializer components as the `responseSerializer` of the HTTP request operation or HTTP client.
+#### AFHTTPRequestOperation Example
+
+```objective-c
+NSURL *URL = [NSURL URLWithString:@"http://example.com/foo.json"];
+NSURLRequest *request = [NSURLRequest requestWithURL:URL];
+AFHTTPRequestOperation *operation = [[AFHTTPRequestOperation alloc]
+                                     initWithRequest:request];
+operation.responseSerializer = [AFJSONSerializer serializer];
+[operation setCompletionBlockWithSuccess:^(AFHTTPRequestOperation *operation, id responseObject) {
+    NSLog(@"%@", responseObject);
+} failure:nil];
+[operation start];
+```
+
+#### AFHTTPClient Example
+
+```objective-c
+AFHTTPClient *client = [AFHTTPClient client];
+client.responseSerializer = [AFJSONSerializer serializer];
+[client GET:@"http://example.com/foo.json" parameters:nil success:^(NSHTTPURLResponse *response, id responseObject) {
+    NSLog(@"%@", responseObject);
+} failure:nil];
+```
+
+Response serializers can also be chained, using `AFCompoundSerializer`. Compound serializers consult each component serializer in order, until it finds one that successfully performs `responseObjectForResponse:data:error:` without generating an error. If a request operation or task, for example, wanted to be able to handle both JSON and XML responses using a single code path, this can be accomplished by setting a compound serializer with XML and JSON serializer components as the `responseSerializer` of the HTTP request operation or HTTP client. By default, `AFHTTPClient` has a compound serializer, composed of a JSON and HTTP serializer.
 
 ## NSURLSession & AFURLSessionManager
 
@@ -54,99 +78,127 @@ AFNetworking 2.0 introduces `AFURLSessionManager`, which manages an `NSURLSessio
 
 As of 2.0, `AFHTTPClient` now inherits from `AFURLSessionManager` (previously `NSObject`), adding support for session tasks to its existing request operations functionality. The HTTP verb convenience methods `getPath:parameters:success:failure:` have been renamed to `GET:parameters:success:failure:`, and now initialize, run, and return session data tasks:
 
-<table>
-  <thead>
-    <tr>
-      <th>AFNetworking 1</th>
-      <th>AFNetworking 2</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>
-<pre>- (void)getPath:(NSString *)URLString
+### AFHTTPClient Convenience Methods (AFNetworking 1.x)
+
+```objective-c
+- (void)getPath:(NSString *)URLString
      parameters:(NSDictionary *)parameters
         success:(void (^)(AFHTTPRequestOperation *, id ))success
-        failure:(void (^)(AFHTTPRequestOperation *, NSError *))failure</pre></code></td>
-      <td><code>
-<pre>- (NSURLSessionDataTask *)GET:(NSString *)URLString
+        failure:(void (^)(AFHTTPRequestOperation *, NSError *))failure
+
+- (void)headPath:(NSString *)URLString
+      parameters:(NSDictionary *)parameters
+         success:(void (^)(AFHTTPRequestOperation *, id ))success
+         failure:(void (^)(AFHTTPRequestOperation *, NSError *))failure
+
+- (void)postPath:(NSString *)URLString
+      parameters:(NSDictionary *)parameters
+         success:(void (^)(AFHTTPRequestOperation *, id ))success
+         failure:(void (^)(AFHTTPRequestOperation *, NSError *))failure
+
+- (void)putPath:(NSString *)URLString
+     parameters:(NSDictionary *)parameters
+        success:(void (^)(AFHTTPRequestOperation *, id ))success
+        failure:(void (^)(AFHTTPRequestOperation *, NSError *))failure
+
+- (void)patchPath:(NSString *)URLString
+       parameters:(NSDictionary *)parameters
+          success:(void (^)(AFHTTPRequestOperation *, id ))success
+          failure:(void (^)(AFHTTPRequestOperation *, NSError *))failure
+
+- (void)deletePath:(NSString *)URLString
+        parameters:(NSDictionary *)parameters
+           success:(void (^)(AFHTTPRequestOperation *, id ))success
+           failure:(void (^)(AFHTTPRequestOperation *, NSError *))failure
+```
+
+### AFHTTPClient Convenience Methods (AFNetworking 2.0)
+
+```objective-c
+- (NSURLSessionDataTask *)GET:(NSString *)URLString
                    parameters:(NSDictionary *)parameters
                       success:(void (^)(NSHTTPURLResponse *, id))success
-                      failure:(void (^)(NSError *))failure</pre></code></td>
-    </tr>
-    <tr>
-      <td><code>
-<pre>- (void)headPath:(NSString *)URLString
-      parameters:(NSDictionary *)parameters
-         success:(void (^)(AFHTTPRequestOperation *, id ))success
-         failure:(void (^)(AFHTTPRequestOperation *, NSError *))failure</pre></code></td>
-      <td><code>
-<pre>- (NSURLSessionDataTask *)HEAD:(NSString *)URLString
+                      failure:(void (^)(NSError *))failure
+
+- (NSURLSessionDataTask *)HEAD:(NSString *)URLString
                     parameters:(NSDictionary *)parameters
                        success:(void (^)(NSHTTPURLResponse *))success
-                       failure:(void (^)(NSError *))failure</pre></code></td>
-    </tr>
-    <tr>
-      <td><code>
-<pre>- (void)postPath:(NSString *)URLString
-      parameters:(NSDictionary *)parameters
-         success:(void (^)(AFHTTPRequestOperation *, id ))success
-         failure:(void (^)(AFHTTPRequestOperation *, NSError *))failure</pre></code></td>
-      <td>
-        <code>
-<pre>- (NSURLSessionDataTask *)POST:(NSString *)URLString
+                       failure:(void (^)(NSError *))failure
+
+- (NSURLSessionDataTask *)POST:(NSString *)URLString
                     parameters:(NSDictionary *)parameters
                        success:(void (^)(NSHTTPURLResponse *, id))success
-                       failure:(void (^)(NSError *))failure</pre>
-        </code>
-        <code>
-<pre>- (NSURLSessionDataTask *)POST:(NSString *)URLString
+                       failure:(void (^)(NSError *))failure
+
+- (NSURLSessionDataTask *)POST:(NSString *)URLString
                     parameters:(NSDictionary *)parameters
      constructingBodyWithBlock:(void (^)(id <AFMultipartFormData>))block
                        success:(void (^)(NSHTTPURLResponse *, id))success
-                       failure:(void (^)(NSError *))failure</pre>
-        </code>
-      </td>
-    </tr>
-    <tr>
-      <td><code>
-<pre>- (void)putPath:(NSString *)URLString
-     parameters:(NSDictionary *)parameters
-        success:(void (^)(AFHTTPRequestOperation *, id ))success
-        failure:(void (^)(AFHTTPRequestOperation *, NSError *))failure</pre></code></td>
-      <td><code>
-<pre>- (NSURLSessionDataTask *)PUT:(NSString *)URLString
+                       failure:(void (^)(NSError *))failure
+
+- (NSURLSessionDataTask *)PUT:(NSString *)URLString
                    parameters:(NSDictionary *)parameters
                       success:(void (^)(NSHTTPURLResponse *))success
-                      failure:(void (^)(NSError *))failure</pre></code></td>
-    </tr>
-      <tr>
-      <td><code>
-<pre>- (void)patchPath:(NSString *)URLString
-       parameters:(NSDictionary *)parameters
-          success:(void (^)(AFHTTPRequestOperation *, id ))success
-          failure:(void (^)(AFHTTPRequestOperation *, NSError *))failure</pre></code></td>
-      <td><code>
-<pre>- (NSURLSessionDataTask *)PATCH:(NSString *)URLString
+                      failure:(void (^)(NSError *))failure
+
+- (NSURLSessionDataTask *)PATCH:(NSString *)URLString
                      parameters:(NSDictionary *)parameters
                         success:(void (^)(NSHTTPURLResponse *))success
-                        failure:(void (^)(NSError *))failure</pre></code></td>
-    </tr>
-    <tr>
-      <td><code>
-<pre>- (void)deletePath:(NSString *)URLString
-        parameters:(NSDictionary *)parameters
-           success:(void (^)(AFHTTPRequestOperation *, id ))success
-           failure:(void (^)(AFHTTPRequestOperation *, NSError *))failure</pre></code></td>
-      <td><code>
-<pre>- (NSURLSessionDataTask *)DELETE:(NSString *)URLString
+                        failure:(void (^)(NSError *))failure
+
+- (NSURLSessionDataTask *)DELETE:(NSString *)URLString
                       parameters:(NSDictionary *)parameters
                          success:(void (^)(NSHTTPURLResponse *))success
-                         failure:(void (^)(NSError *))failure</pre></code></td>
-    </tr>
-  </tbody>
-</table>
+                         failure:(void (^)(NSError *))failure
+```
 
 `NSURLConnection`-based request operations can still be enqueued with `-enqueueHTTPRequestOperation:` (or by adding the operation to the client's `operationQueue`), and canceled with `-cancelAllHTTPOperationsWithMethod:path:` (or by manging the `operations` property of the client's `operationQueue` manually). Request operations are still the only way to have requests batched into groups, with either `-enqueueBatchOfHTTPRequestOperationsWithRequests:progressBlock:completionBlock:` or `-enqueueBatchOfHTTPRequestOperations:progressBlock:completionBlock:`.
 
 Another important change to `AFHTTPClient` is that a `baseURL` is no longer required during initialization. When specified, a `baseURL` will provide automatic network reachability change notifications, and allow for relative paths to be passed to HTTP verb convenience methods. Without a `baseURL`, network reachability status monitoring will not be available, and full URL strings need to be passed to convenience methods.
+
+## AFHTTPRequestOperation
+
+As mentioned previously, the new serialization architecture of AFNetworking 2.0 means that `AFHTTPRequestOperation` will be used directly, rather than being a mere jumping-off point for content-specific request operation subclasses.
+
+In addition to its `responseSerializer` property, `AFHTTPRequestOperation` adds a `completionQueue` and a `completionGroup` property. `completionQueue` replaces the previous `successQueue` and `failureQueue`, and determines where the completion block will dispatch to after serializing its response in the background. `completionGroup` and the corresponding use of `dispatch_group_*` rather than `dispatch_*` allows for functionality to be triggered once all operation callbacks have finished firing. For example, this change allows for the completion block of a batch of operations to be run after all of the operations in the batch have finished running their `compltionBlock`.
+
+## UIKit Extensions
+
+All of the UIKit categories in AFNetworking 2.0 have been extracted and expanded, with several new additions to the list:
+
+- Network Activity Indicator
+- `UIImageView`
+- `UIButton` (_New!_)
+- `UIActivityIndicatorView` (_New!_)
+- `UIProgressView` (_New!_)
+- `UIWebView` (_New!_)
+
+## Realtime
+
+Perhaps the most exciting addition in AFNetworking 2.0 is its built-in support for realtime networking using [Rocket](http://rocket.github.io).
+
+Rocket is a technique for building real-time functionality on top of REST web services that leverages web standards like [Server-Sent Events](http://dev.w3.org/html5/eventsource/) and [JSON Patch](http://tools.ietf.org/html/rfc6902).
+
+`AFEventSource` is an Objective-C implementation of the `EventSource` DOM API. A persistent HTTP connection is opened to a host, which streams events to the event source, to be dispatched to listeners. Messages streamed to the event source formatted as JSON Patch documents are translated into arrays of `AFJSONPatchOperation` objects. These patch operations can be applied to the persistent data set fetched from the server.
+
+#### Rocket Example
+
+```objective-c
+NSURL *URL = [NSURL URLWithString:@"http://example.com"];
+AFHTTPClient *client = [[AFHTTPClient alloc] initWithBaseURL:URL];
+[client GET:@"/resources" parameters:nil success:^(NSHTTPURLResponse *response, id responseObject) {
+    [resources addObjectsFromArray:responseObject[@"resources"]];
+
+    [client SUBSCRIBE:@"/resources" usingBlock:^(NSArray *operations, NSError *error) {
+        for (AFJSONPatchOperation *operation in operations) {
+            switch (operation.type) {
+                case AFJSONAddOperationType:
+                    [resources addObject:operation.value];
+                    break;
+                default:
+                    break;
+            }
+        }
+    } error:nil];
+} failure:nil];
+```
