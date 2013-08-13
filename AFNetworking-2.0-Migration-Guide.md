@@ -166,12 +166,12 @@ In addition to its `responseSerializer` property, `AFHTTPRequestOperation` adds 
 
 All of the UIKit categories in AFNetworking 2.0 have been extracted and expanded, with several new additions to the list:
 
-- Network Activity Indicator
-- `UIImageView`
-- `UIButton` (_New!_)
-- `UIActivityIndicatorView` (_New!_)
-- `UIProgressView` (_New!_)
-- `UIWebView` (_New!_)
+- `AFNetworkActivityIndicatorManager`: Automatically start and stop the network activity indicator in the status bar as request operations and tasks begin and finish loading.
+- `UIImageView+AFNetworking`: Adds `imageResponseSerializer` property, which makes it easy to automatically resize or apply a filter to images loaded remotely to an image view. For example, `CIImageSerializer` could be used to apply specified Core Image filters to the response image before being displayed.
+- `UIButton+AFNetworking` *(New)*: Similar to `UIImageView+AFNetworking`, loads `image` and `backgroundImage` from remote source.
+- `UIActivityIndicatorView+AFNetworking` *(New)*: Automatically start and stop a `UIActivityIndicatorView` according to the state of a specified request operation or session task.
+- `UIProgressView+AFNetworking` *(New)*: Automatically track the upload or download progress of a specified request operation or session task.
+- `UIWebView+AFNetworking` *(New)*: Provides a more sophisticated API for loading URL requests, with support for progress callbacks and content transformation.
 
 ## Realtime
 
