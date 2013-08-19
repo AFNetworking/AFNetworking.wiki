@@ -144,14 +144,8 @@ Docsets can be generated from the AFNetworking source code using [appledoc](http
 $ appledoc --project-name="AFNetworking" --project-company="AFNetworking" --company-id="com.afnetworking.afnetworking" AFNetworking/*.h
 ```
 
-## How is AFNetworking affected by Gowalla's acquisition?
-
-**AFNetworking will continue to be released and actively maintained by its creators and contributors under the MIT License.** 
-
-No matter what happens to Gowalla, AFNetworking is here to stay.
-
 ## What's with the "AF" prefix?
 
-The "AF" in AFNetworking stands for "Alamofire", which is the former name of the company known today as Gowalla. Alamofire Inc. was named after the [Alamo Fire](http://aggie-horticulture.tamu.edu/wildseed/alamofire.html), a hybrid of [the Bluebonnet](http://en.wikipedia.org/wiki/Bluebonnet_(plant))--Texas' state flower.
+The "AF" in AFNetworking stands for "Alamofire", which is the former name of [Gowalla](http://en.wikipedia.org/wiki/Gowalla). Alamofire Inc. was named after the [Alamo Fire](http://aggie-horticulture.tamu.edu/wildseed/alamofire.html), a hybrid of [the Bluebonnet](http://en.wikipedia.org/wiki/Bluebonnet_(plant))--Texas' state flower.
 
 Using AF is also a nod to the "NS" prefix used in Apple's Foundation framework, which harkens back to its [NeXTSTEP](http://en.wikipedia.org/wiki/NeXTSTEP) roots.
