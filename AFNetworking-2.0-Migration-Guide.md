@@ -2,9 +2,9 @@
 
 This guide is provided in order to ease the transition of existing applications using AFNetworking 1.X to the latest APIs, as well as explain the design and structure of new and changed functionality.
 
-## New Requirements: iOS 7, Mac OS X 10.9, & Xcode 5
+## New Requirements: iOS 6, Mac OS X 10.8, & Xcode 5
 
-AFNetworking 2.0 officially supports iOS 7, Mac OS X 10.9 Mavericks, and Xcode 5. If you'd like to use AFNetworking in a project targeting a base SDK of iOS 5 or 6, or Mac OS X 10.7 or 10.8, use the latest tagged 1.x release. For iOS 4.3 and Mac OS X 10.6 support, use the latest tagged 0.10.x release.
+AFNetworking 2.0 officially supports iOS 6+, Mac OS X 10.8+, and Xcode 5. If you'd like to use AFNetworking in a project targeting a base SDK of iOS 5, or Mac OS X 10.7, use the latest tagged 1.x release. For iOS 4.3 and Mac OS X 10.6 support, use the latest tagged 0.10.x release.
 
 ## Serialization
 
