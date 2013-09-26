@@ -1,8 +1,6 @@
 This is a guide to help developers get up to speed with AFNetworking. It is geared primarily towards anyone who is new to Mac or iOS development, or has not worked extensively with 3rd-party libraries before.
 
-These step-by-step instructions are written for Xcode 4.2, using either the iOS 5 or Mac OS 10.7 SDK. If you are using a previous version of Xcode, you may want to update before starting.
-
-> For an even easier way to get started with AFNetworking in a new project, check out the [AFNetworking Xcode Project Template](https://github.com/AFNetworking/Xcode-Project-Templates).
+These step-by-step instructions are written for Xcode 5, using either the iOS 7 SDK. If you are using a previous version of Xcode, you may want to update before starting.
 
 ## Step 1: Download CocoaPods
 
@@ -20,8 +18,8 @@ CocoaPods is distributed as a ruby gem, and is installed by running the followin
 Project dependencies to be managed by CocoaPods are specified in a file called `Podfile`. Create this file in the same directory as your Xcode project (`.xcodeproj`) file:
 
     $ edit Podfile
-    platform :ios, '5.0'
-    pod 'AFNetworking', '~> 1.3.2'
+    platform :ios, '7.0'
+    pod 'AFNetworking', '~> 2.0'
 
 ## Step 3: Install Dependencies
 
