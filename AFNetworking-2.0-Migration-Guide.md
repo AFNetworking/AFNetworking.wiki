@@ -1,5 +1,3 @@
-> This guide is slightly out of date, due to significant API changes between RC 2 and RC 3 (namely `AFHTTPClient` has been split into `AFHTTPRequestOperationManager` and `AFHTTPSessionManager`). An updated version of this guide will be available soon.
-
 [AFNetworking 2.0](https://github.com/AFNetworking/AFNetworking/tree/2.0) is the fortcoming major release of [AFNetworking](http://afnetworking.com), a delightful networking library for iOS & Mac OS X. As a major release, following [Semantic Versioning](http://semver.org) conventions, 2.0 introduces several API-breaking changes with its new architecture, which adds support for `NSURLSession` and introduces a new serialization-based approach to content negotiation.
 
 This guide is provided in order to ease the transition of existing applications using AFNetworking 1.X to the latest APIs, as well as explain the design and structure of new and changed functionality.
@@ -12,7 +10,7 @@ AFNetworking 2.0 officially supports iOS 6+, Mac OS X 10.8+, and Xcode 5. If you
 
 One of the most significant changes in AFNetworking 2.0 is its new architecture for content negotiation and serialization. Previously, response validation and serialization was delegated to `AFHTTPRequestOperation` and its subclasses, with content-specific logic scattered throughout implementations for `setCompletionBlockWithSuccess:failure:` and other properties. In 2.0, all of this logic is encapsulated in a serializer object that conforms to `<NSURLResponseSerialization>`.
 
-The concept of serialization is also extended to requests, as a way to decouple request factory functionality from `AFHTTPClient`, such as default headers, authentication, and URL query string parameter serialization. Now, these features are encapsulated in a serializer object that conforms to `<NSURLRequestSerialization>`.
+The concept of serialization is also extended to requests, as a way to decouple request factory functionality from `AFHTTPClient` in previous versions, such as default headers, authentication, and URL query string parameter serialization. Now, these features are encapsulated in a serializer object that conforms to `<NSURLRequestSerialization>`.
 
 Both `<NSURLRequestSerialization>` & `<NSURLResponseSerialization>` are lightweight protocols, with a single method each:
 
@@ -36,7 +34,7 @@ AFNetworking 2.0 comes with a base set of serializations for content types like 
 
 For requests with methods not included in `HTTPMethodsEncodingParametersInURI`, `AFJSONSerializer` will encode parameters as JSON in the HTTP body, setting the `Content-Type` header accordingly. Likewise, `AFPropertyListSerializer` will encode parameters and set the request header for `plist` content.
 
-In 2.0, `AFHTTPClient` adds `requestSerializer` and `responseSerializer` properties. `AFHTTPRequestOperation` adds a `responseSerializer` property as well, which makes it the preferred request operation class for requests of any content type, rather than being merely a superclass.
+`AFHTTPRequestOperationManager` and `AFHTTPSessionManager` both have `requestSerializer` and `responseSerializer` properties. `AFHTTPRequestOperation` adds a `responseSerializer` property as well, which makes it the preferred request operation class for requests of any content type, rather than being merely a superclass.
 
 `requestSerializer` is responsible for adding authentication and other shared headers to requests created with `-requestWithMethod:URLString:parameters:`.
 
@@ -56,17 +54,17 @@ operation.responseSerializer = [AFJSONSerializer serializer];
 [operation start];
 ```
 
-#### AFHTTPClient Example
+#### AFHTTPRequestOperationManager Example
 
 ```objective-c
-AFHTTPClient *client = [AFHTTPClient client];
-client.responseSerializer = [AFJSONSerializer serializer];
-[client GET:@"http://example.com/foo.json" parameters:nil success:^(NSHTTPURLResponse *response, id responseObject) {
+AFHTTPRequestOperationManager *manager = [AFHTTPRequestOperationManager manager];
+manager.responseSerializer = [AFJSONSerializer serializer];
+[manager GET:@"http://example.com/foo.json" parameters:nil success:^(AFHTTPRequestOperation *operation, id responseObject) {
     NSLog(@"%@", responseObject);
 } failure:nil];
 ```
 
-Response serializers can also be chained, using `AFCompoundSerializer`. Compound serializers consult each component serializer in order, until it finds one that successfully performs `responseObjectForResponse:data:error:` without generating an error. If a request operation or task, for example, wanted to be able to handle both JSON and XML responses using a single code path, this can be accomplished by setting a compound serializer with XML and JSON serializer components as the `responseSerializer` of the HTTP request operation or HTTP client. By default, `AFHTTPClient` has a compound serializer, composed of a JSON and HTTP serializer.
+Response serializers can also be chained, using `AFCompoundSerializer`. Compound serializers consult each component serializer in order, until it finds one that successfully performs `responseObjectForResponse:data:error:` without generating an error. If a request operation or task, for example, wanted to be able to handle both JSON and XML responses using a single code path, this can be accomplished by setting a compound serializer with XML and JSON serializer components as the `responseSerializer` of the HTTP request operation or HTTP client. By default, `AFHTTPRequestOperationManager` and `AFHTTPSessionManager` have JSON serializers.
 
 ## NSURLSession & AFURLSessionManager
 
@@ -76,7 +74,11 @@ Unlike `NSURLConnection` objects, which each share application-wide settings for
 
 AFNetworking 2.0 introduces `AFURLSessionManager`, which manages an `NSURLSession` object based on a specified `NSURLSessionConfiguration` object, and conforms to `<NSURLSessionTaskDelegate>`, `<NSURLSessionDataDelegate>`, `<NSURLSessionDownloadDelegate>`, and `<NSURLSessionDelegate>`. Convenience methods to inspect and cancel tasks are provided, as well as block-based callback properties for each delegate method (14 across 4 different protocols).
 
-## AFHTTPClient
+## AFHTTPClient → AFHTTPRequestOperationManager & AFHTTPSessionManager
+
+Let's be honest: `AFHTTPClient` did _way_ too many things. Request creation, multipart streaming request creation, operation creation, operation management, serialization, batched operations, network reachability...
+
+In 2.0, `AFHTTPClient` has been split into a few pieces. First, there are now `NSURLConnection` request operation-backed and `NSURLSession` task-backed manager classes: `AFHTTPRequestOperationManger` & `AFHTTPSessionManager`. All of the other functionality has been split into modules for serialization, security, and network reachability monitoring.
 
 As of 2.0, `AFHTTPClient` now inherits from `AFURLSessionManager` (previously `NSObject`), adding support for session tasks to its existing request operations functionality. The HTTP verb convenience methods `getPath:parameters:success:failure:` have been renamed to `GET:parameters:success:failure:`, and now initialize, run, and return session data tasks:
 
@@ -114,49 +116,47 @@ As of 2.0, `AFHTTPClient` now inherits from `AFURLSessionManager` (previously `N
            failure:(void (^)(AFHTTPRequestOperation *, NSError *))failure
 ```
 
-### AFHTTPClient Convenience Methods (AFNetworking 2.0)
+### Manager Convenience Methods (AFNetworking 2.0)
 
 ```objective-c
 - (NSURLSessionDataTask *)GET:(NSString *)URLString
                    parameters:(NSDictionary *)parameters
-                      success:(void (^)(NSHTTPURLResponse *, id))success
+                      success:(void (^)(NSURLSessionDataTask *, id))success
                       failure:(void (^)(NSError *))failure
 
 - (NSURLSessionDataTask *)HEAD:(NSString *)URLString
                     parameters:(NSDictionary *)parameters
-                       success:(void (^)(NSHTTPURLResponse *))success
+                       success:(void (^)(NSURLSessionDataTask *))success
                        failure:(void (^)(NSError *))failure
 
 - (NSURLSessionDataTask *)POST:(NSString *)URLString
                     parameters:(NSDictionary *)parameters
-                       success:(void (^)(NSHTTPURLResponse *, id))success
+                       success:(void (^)(NSURLSessionDataTask *, id))success
                        failure:(void (^)(NSError *))failure
 
 - (NSURLSessionDataTask *)POST:(NSString *)URLString
                     parameters:(NSDictionary *)parameters
      constructingBodyWithBlock:(void (^)(id <AFMultipartFormData>))block
-                       success:(void (^)(NSHTTPURLResponse *, id))success
+                       success:(void (^)(NSURLSessionDataTask *, id))success
                        failure:(void (^)(NSError *))failure
 
 - (NSURLSessionDataTask *)PUT:(NSString *)URLString
                    parameters:(NSDictionary *)parameters
-                      success:(void (^)(NSHTTPURLResponse *))success
+                      success:(void (^)(NSURLSessionDataTask *))success
                       failure:(void (^)(NSError *))failure
 
 - (NSURLSessionDataTask *)PATCH:(NSString *)URLString
                      parameters:(NSDictionary *)parameters
-                        success:(void (^)(NSHTTPURLResponse *))success
+                        success:(void (^)(NSURLSessionDataTask *))success
                         failure:(void (^)(NSError *))failure
 
 - (NSURLSessionDataTask *)DELETE:(NSString *)URLString
                       parameters:(NSDictionary *)parameters
-                         success:(void (^)(NSHTTPURLResponse *))success
+                         success:(void (^)(NSURLSessionDataTask *))success
                          failure:(void (^)(NSError *))failure
 ```
 
-`NSURLConnection`-based request operations can still be enqueued with `-enqueueHTTPRequestOperation:` (or by adding the operation to the client's `operationQueue`), and canceled with `-cancelAllHTTPOperationsWithMethod:path:` (or by manging the `operations` property of the client's `operationQueue` manually). Request operations are still the only way to have requests batched into groups, with either `-enqueueBatchOfHTTPRequestOperationsWithRequests:progressBlock:completionBlock:` or `-enqueueBatchOfHTTPRequestOperations:progressBlock:completionBlock:`.
-
-Another important change to `AFHTTPClient` is that a `baseURL` is no longer required during initialization. When specified, a `baseURL` will provide automatic network reachability change notifications, and allow for relative paths to be passed to HTTP verb convenience methods. Without a `baseURL`, network reachability status monitoring will not be available, and full URL strings need to be passed to convenience methods.
+Another important change from `AFHTTPClient` is that `baseURL` is no longer required during manager initialization. When specified, a `baseURL` will provide automatic network reachability change notifications, and allow for relative paths to be passed to HTTP verb convenience methods. Without a `baseURL`, network reachability status monitoring will not be available, and full URL strings need to be passed to convenience methods.
 
 ## AFHTTPRequestOperation
 
@@ -175,9 +175,9 @@ All of the UIKit categories in AFNetworking 2.0 have been extracted and expanded
 - `UIProgressView+AFNetworking` *(New)*: Automatically track the upload or download progress of a specified request operation or session task.
 - `UIWebView+AFNetworking` *(New)*: Provides a more sophisticated API for loading URL requests, with support for progress callbacks and content transformation.
 
-## Realtime
+## Real-time
 
-Perhaps the most exciting addition in AFNetworking 2.0 is its built-in support for realtime networking using [Rocket](http://rocket.github.io).
+Perhaps the most exciting addition in AFNetworking 2.0 is its first-class support for realtime networking using [Rocket](http://rocket.github.io).
 
 Rocket is a technique for building real-time functionality on top of REST web services that leverages web standards like [Server-Sent Events](http://dev.w3.org/html5/eventsource/) and [JSON Patch](http://tools.ietf.org/html/rfc6902).
 
