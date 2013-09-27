@@ -1,4 +1,4 @@
-[AFNetworking 2.0](https://github.com/AFNetworking/AFNetworking/tree/2.0) is the fortcoming major release of [AFNetworking](http://afnetworking.com), a delightful networking library for iOS & Mac OS X. As a major release, following [Semantic Versioning](http://semver.org) conventions, 2.0 introduces several API-breaking changes with its new architecture, which adds support for `NSURLSession` and introduces a new serialization-based approach to content negotiation.
+[AFNetworking 2.0](https://github.com/AFNetworking/AFNetworking/tree/2.0) is the next major release of [AFNetworking](http://afnetworking.com), a delightful networking library for iOS & Mac OS X. As a major release, following [Semantic Versioning](http://semver.org) conventions, 2.0 introduces several API-breaking changes with its new architecture, which adds support for `NSURLSession` and introduces a new serialization-based approach to content negotiation.
 
 This guide is provided in order to ease the transition of existing applications using AFNetworking 1.X to the latest APIs, as well as explain the design and structure of new and changed functionality.
 
