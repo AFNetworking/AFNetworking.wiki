@@ -8,11 +8,11 @@ AFNetworking 2.0 officially supports iOS 6+, Mac OS X 10.8+, and Xcode 5. If you
 
 ## Serialization
 
-One of the most significant changes in AFNetworking 2.0 is its new architecture for content negotiation and serialization. Previously, response validation and serialization was delegated to `AFHTTPRequestOperation` and its subclasses, with content-specific logic scattered throughout implementations for `setCompletionBlockWithSuccess:failure:` and other properties. In 2.0, all of this logic is encapsulated in a serializer object that conforms to `<NSURLResponseSerialization>`.
+One of the most significant changes in AFNetworking 2.0 is its new architecture for content negotiation and serialization. Previously, response validation and serialization was delegated to `AFHTTPRequestOperation` and its subclasses, with content-specific logic scattered throughout implementations for `setCompletionBlockWithSuccess:failure:` and other properties. In 2.0, all of this logic is encapsulated in a serializer object that conforms to `<AFURLResponseSerialization>`.
 
-The concept of serialization is also extended to requests, as a way to decouple request factory functionality from `AFHTTPClient` in previous versions, such as default headers, authentication, and URL query string parameter serialization. Now, these features are encapsulated in a serializer object that conforms to `<NSURLRequestSerialization>`.
+The concept of serialization is also extended to requests, as a way to decouple request factory functionality from `AFHTTPClient` in previous versions, such as default headers, authentication, and URL query string parameter serialization. Now, these features are encapsulated in a serializer object that conforms to `<AFURLRequestSerialization>`.
 
-Both `<NSURLRequestSerialization>` & `<NSURLResponseSerialization>` are lightweight protocols, with a single method each:
+Both `<AFURLRequestSerialization>` & `<AFURLResponseSerialization>` are lightweight protocols, with a single method each:
 
 ### <AFURLRequestSerialization>
 
