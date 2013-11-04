@@ -32,7 +32,7 @@ Both `<AFURLRequestSerialization>` & `<AFURLResponseSerialization>` are lightwei
 
 AFNetworking 2.0 comes with a base set of serializations for content types like JSON, XML, property lists, and images. Each of these serializers inherit from a common superclass, `AFHTTPSerializer`, which serves as a concrete implementation of both `<AFURLRequestSerialization>` & `<AFURLResponseSerialization>`, providing a default URL query string parameter serialization scheme and default headers for requests, and MIME type and status code validation for responses.
 
-For requests with methods not included in `HTTPMethodsEncodingParametersInURI`, `AFJSONSerializer` will encode parameters as JSON in the HTTP body, setting the `Content-Type` header accordingly. Likewise, `AFPropertyListSerializer` will encode parameters and set the request header for `plist` content.
+For requests with methods not included in `HTTPMethodsEncodingParametersInURI`, `AFJSONResponseSerializer` will encode parameters as JSON in the HTTP body, setting the `Content-Type` header accordingly. Likewise, `AFPropertyListSerializer` will encode parameters and set the request header for `plist` content.
 
 `AFHTTPRequestOperationManager` and `AFHTTPSessionManager` both have `requestSerializer` and `responseSerializer` properties. `AFHTTPRequestOperation` adds a `responseSerializer` property as well, which makes it the preferred request operation class for requests of any content type, rather than being merely a superclass.
 
@@ -47,7 +47,7 @@ NSURL *URL = [NSURL URLWithString:@"http://example.com/foo.json"];
 NSURLRequest *request = [NSURLRequest requestWithURL:URL];
 AFHTTPRequestOperation *operation = [[AFHTTPRequestOperation alloc]
                                      initWithRequest:request];
-operation.responseSerializer = [AFJSONSerializer serializer];
+operation.responseSerializer = [AFJSONResponseSerializer serializer];
 [operation setCompletionBlockWithSuccess:^(AFHTTPRequestOperation *operation, id responseObject) {
     NSLog(@"%@", responseObject);
 } failure:nil];
@@ -58,7 +58,7 @@ operation.responseSerializer = [AFJSONSerializer serializer];
 
 ```objective-c
 AFHTTPRequestOperationManager *manager = [AFHTTPRequestOperationManager manager];
-manager.responseSerializer = [AFJSONSerializer serializer];
+manager.responseSerializer = [AFJSONResponseSerializer serializer];
 [manager GET:@"http://example.com/foo.json" parameters:nil success:^(AFHTTPRequestOperation *operation, id responseObject) {
     NSLog(@"%@", responseObject);
 } failure:nil];
