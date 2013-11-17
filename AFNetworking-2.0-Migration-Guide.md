@@ -80,7 +80,7 @@ Let's be honest: `AFHTTPClient` did _way_ too many things. Request creation, mul
 
 In 2.0, `AFHTTPClient` has been split into a few pieces. First, there are now `NSURLConnection` request operation-backed and `NSURLSession` task-backed manager classes: `AFHTTPRequestOperationManager` & `AFHTTPSessionManager`. All of the other functionality has been split into modules for serialization, security, and network reachability monitoring.
 
-As of 2.0, `AFHTTPClient` now inherits from `AFURLSessionManager` (previously `NSObject`), adding support for session tasks to its existing request operations functionality. The HTTP verb convenience methods `getPath:parameters:success:failure:` have been renamed to `GET:parameters:success:failure:`, and now initialize, run, and return session data tasks:
+As of 2.0, the HTTP verb convenience methods `getPath:parameters:success:failure:` have been renamed to `GET:parameters:success:failure:`, and now initialize, run, and return session data tasks:
 
 ### AFHTTPClient Convenience Methods (AFNetworking 1.x)
 
@@ -116,7 +116,7 @@ As of 2.0, `AFHTTPClient` now inherits from `AFURLSessionManager` (previously `N
            failure:(void (^)(AFHTTPRequestOperation *, NSError *))failure
 ```
 
-### Manager Convenience Methods (AFNetworking 2.0)
+### `AFHTTPRequestOperationManager` / `AFHTTPSessionManager` Convenience Methods (AFNetworking 2.0)
 
 ```objective-c
 - (AFHTTPRequestOperation *)GET:(NSString *)URLString
