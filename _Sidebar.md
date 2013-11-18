@@ -4,4 +4,3 @@
 - [AFNetworking FAQ](https://github.com/AFNetworking/AFNetworking/wiki/AFNetworking-FAQ)
 - [2.0 Migration Guide](https://github.com/AFNetworking/AFNetworking/wiki/AFNetworking-2.0-Migration-Guide)
 - [AFNetworking Extensions](https://github.com/AFNetworking/AFNetworking/wiki/AFNetworking-Extensions)
-- [Premium Support](https://github.com/AFNetworking/AFNetworking/wiki/Premium-Support)
