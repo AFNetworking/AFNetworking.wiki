@@ -1,6 +1,6 @@
 ## I'm Getting Compiler Errors About `dispatch_queue_t` Being a `strong` `@property`, What's Up With That?
 
-As of iOS 6, `dispatch_queue_t` and other dispatch types are treated as objects, and as such, the correct `@property` ownership is `strong`. If you're getting a warning about this from Xcode, check that you're targeted SDK is at least iOS 6 or Mac OS X 10.8, the minimum development targets for AFNetworking.
+As of iOS 6, `dispatch_queue_t` and other dispatch types are treated as objects, and as such, the correct `@property` ownership is `strong`. If you're getting a warning about this from Xcode, check that your targeted SDK is at least iOS 6 or Mac OS X 10.8, the minimum development targets for AFNetworking.
 
 ## Does AFNetworking have any caching mechanisms built-in?
 
