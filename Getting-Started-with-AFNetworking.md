@@ -17,7 +17,12 @@ CocoaPods is distributed as a ruby gem, and is installed by running the followin
 
 Project dependencies to be managed by CocoaPods are specified in a file called `Podfile`. Create this file in the same directory as your Xcode project (`.xcodeproj`) file:
 
-    $ edit Podfile
+    $ touch Podfile
+    $ open -e Podfile
+
+TextEdit should open up showing an empty file. You just created the pod file and opened it! Ready to add some content to the empty pod file?
+
+Copy and paste the following lines into the TextEdit window:  
     platform :ios, '7.0'
     pod 'AFNetworking', '~> 2.0'
 
