@@ -24,8 +24,9 @@ TextEdit should open up showing an empty file. You just created the pod file and
 
 Copy and paste the following lines into the TextEdit window:  
     
-   platform :ios, '7.0'
-
+    
+    
+    platform :ios, '7.0'
     pod 'AFNetworking', '~> 2.0'
 
 ## Step 3: Install Dependencies
