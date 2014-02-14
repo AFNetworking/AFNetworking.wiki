@@ -23,7 +23,9 @@ Project dependencies to be managed by CocoaPods are specified in a file called `
 TextEdit should open up showing an empty file. You just created the pod file and opened it! Ready to add some content to the empty pod file?
 
 Copy and paste the following lines into the TextEdit window:  
-    platform :ios, '7.0'
+    
+   platform :ios, '7.0'
+
     pod 'AFNetworking', '~> 2.0'
 
 ## Step 3: Install Dependencies
