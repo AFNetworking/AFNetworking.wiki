@@ -162,7 +162,7 @@ Another important change from `AFHTTPClient` is that `baseURL` is no longer requ
 
 As mentioned previously, the new serialization architecture of AFNetworking 2.0 means that `AFHTTPRequestOperation` will be used directly, rather than being a mere jumping-off point for content-specific request operation subclasses.
 
-In addition to its `responseSerializer` property, `AFHTTPRequestOperation` adds a `completionQueue` and a `completionGroup` property. `completionQueue` replaces the previous `successQueue` and `failureQueue`, and determines where the completion block will dispatch to after serializing its response in the background. `completionGroup` and the corresponding use of `dispatch_group_*` rather than `dispatch_*` allows for functionality to be triggered once all operation callbacks have finished firing. For example, this change allows for the completion block of a batch of operations to be run after all of the operations in the batch have finished running their `compltionBlock`.
+In addition to its `responseSerializer` property, `AFHTTPRequestOperation` adds a `completionQueue` and a `completionGroup` property. `completionQueue` replaces the previous `successQueue` and `failureQueue`, and determines where the completion block will dispatch to after serializing its response in the background. `completionGroup` and the corresponding use of `dispatch_group_*` rather than `dispatch_*` allows for functionality to be triggered once all operation callbacks have finished firing. For example, this change allows for the completion block of a batch of operations to be run after all of the operations in the batch have finished running their `completionBlock`.
 
 ## UIKit Extensions
 
