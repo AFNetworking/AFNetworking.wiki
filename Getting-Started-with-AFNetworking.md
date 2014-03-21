@@ -29,7 +29,7 @@ Copy and paste the following lines into the TextEdit window:
     platform :ios, '7.0'
     pod 'AFNetworking', '~> 2.0'
 ## Step 3: Setup environment
-Run this command for setup the CocoaPods environment:
+Run this command in your project for setup the CocoaPods environment:
 
     $ pod setup
 
