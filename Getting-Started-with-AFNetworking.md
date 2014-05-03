@@ -28,12 +28,10 @@ Copy and paste the following lines into the TextEdit window:
     
     platform :ios, '7.0'
     pod 'AFNetworking', '~> 2.0'
-## Step 3: Setup environment
-Run this command in your project for setup the CocoaPods environment:
 
-    $ pod setup
+> Make sure the quotes are straight, not slanted/apostrophes. If TextEdit gives you trouble, use Sublime or copy/paste the code above instead of typing it in.
 
-## Step 4: Install Dependencies
+## Step 3: Install Dependencies
 
 Now you can install the dependencies in your project:
 
@@ -43,7 +41,7 @@ From now on, be sure to always open the generated Xcode workspace (`.xcworkspace
 
     $ open App.xcworkspace
 
-## Step 5: Dive In!
+## Step 4: Dive In!
 
 At this point, everything's in place for you to start using AFNetworking. Just `#import` the headers for the classes you need and get to it!
 
