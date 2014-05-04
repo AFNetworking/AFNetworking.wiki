@@ -39,7 +39,7 @@ Now you can install the dependencies in your project:
 
 From now on, be sure to always open the generated Xcode workspace (`.xcworkspace`) instead of the project file when building your project:
 
-    $ open App.xcworkspace
+    $ open <YourProjectName>.xcworkspace
 
 ## Step 4: Dive In!
 
