@@ -43,7 +43,7 @@ From now on, be sure to always open the generated Xcode workspace (`.xcworkspace
 
 ## Step 4: Dive In!
 
-At this point, everything's in place for you to start using AFNetworking. Just `#import` the headers for the classes you need and get to it!  NOTE- Use angle brackets to import the classes that you need i.e. `#import <AFNetworking.h>`. 
+At this point, everything's in place for you to start using AFNetworking. Just `#import` the headers for the classes you need and get to it!
 
 ## Next Steps
 
