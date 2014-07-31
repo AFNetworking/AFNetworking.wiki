@@ -125,14 +125,14 @@ As of 2.0, the HTTP verb convenience methods `getPath:parameters:success:failure
                       failure:(void (^)(NSURLSessionDataTask *, NSError *))failure
 
 - (NSURLSessionDataTask *)HEAD:(NSString *)URLString
-                      parameters:(NSDictionary *)parameters
-                         success:(void (^)(NSURLSessionDataTask *))success
-                         failure:(void (^)(NSURLSessionDataTask *, NSError *))failure
+                    parameters:(NSDictionary *)parameters
+                       success:(void (^)(NSURLSessionDataTask *))success
+                       failure:(void (^)(NSURLSessionDataTask *, NSError *))failure
 
 - (NSURLSessionDataTask *)POST:(NSString *)URLString
-                      parameters:(NSDictionary *)parameters
-                         success:(void (^)(NSURLSessionDataTask *, id))success
-                         failure:(void (^)(NSURLSessionDataTask *, NSError *))failure
+                    parameters:(NSDictionary *)parameters
+                       success:(void (^)(NSURLSessionDataTask *, id))success
+                       failure:(void (^)(NSURLSessionDataTask *, NSError *))failure
 
 - (NSURLSessionDataTask *)POST:(NSString *)URLString
                     parameters:(NSDictionary *)parameters
