@@ -119,41 +119,41 @@ As of 2.0, the HTTP verb convenience methods `getPath:parameters:success:failure
 ### `AFHTTPRequestOperationManager` / `AFHTTPSessionManager` Convenience Methods (AFNetworking 2.0)
 
 ```objective-c
-- (AFHTTPRequestOperation *)GET:(NSString *)URLString
-                     parameters:(NSDictionary *)parameters
-                        success:(void (^)(NSURLSessionDataTask *, id))success
-                        failure:(void (^)(NSURLSessionDataTask *, NSError *))failure
+- (NSURLSessionDataTask *)GET:(NSString *)URLString
+                   parameters:(NSDictionary *)parameters
+                      success:(void (^)(NSURLSessionDataTask *, id))success
+                      failure:(void (^)(NSURLSessionDataTask *, NSError *))failure
 
-- (AFHTTPRequestOperation *)HEAD:(NSString *)URLString
+- (NSURLSessionDataTask *)HEAD:(NSString *)URLString
                       parameters:(NSDictionary *)parameters
                          success:(void (^)(NSURLSessionDataTask *))success
                          failure:(void (^)(NSURLSessionDataTask *, NSError *))failure
 
-- (AFHTTPRequestOperation *)POST:(NSString *)URLString
+- (NSURLSessionDataTask *)POST:(NSString *)URLString
                       parameters:(NSDictionary *)parameters
                          success:(void (^)(NSURLSessionDataTask *, id))success
                          failure:(void (^)(NSURLSessionDataTask *, NSError *))failure
 
-- (AFHTTPRequestOperation *)POST:(NSString *)URLString
-                      parameters:(NSDictionary *)parameters
-       constructingBodyWithBlock:(void (^)(id <AFMultipartFormData>))block
-                         success:(void (^)(NSURLSessionDataTask *, id))success
-                         failure:(void (^)(NSURLSessionDataTask *, NSError *))failure
+- (NSURLSessionDataTask *)POST:(NSString *)URLString
+                    parameters:(NSDictionary *)parameters
+     constructingBodyWithBlock:(void (^)(id <AFMultipartFormData>))block
+                       success:(void (^)(NSURLSessionDataTask *, id))success
+                       failure:(void (^)(NSURLSessionDataTask *, NSError *))failure
 
-- (AFHTTPRequestOperation *)PUT:(NSString *)URLString
+- (NSURLSessionDataTask *)PUT:(NSString *)URLString
+                   parameters:(NSDictionary *)parameters
+                      success:(void (^)(NSURLSessionDataTask *, id))success
+                      failure:(void (^)(NSURLSessionDataTask *, NSError *))failure
+
+- (NSURLSessionDataTask *)PATCH:(NSString *)URLString
                      parameters:(NSDictionary *)parameters
-                        success:(void (^)(NSURLSessionDataTask *, id))success
+                        success:(void (^)(NSURLSessionDataTask *))success
                         failure:(void (^)(NSURLSessionDataTask *, NSError *))failure
 
-- (AFHTTPRequestOperation *)PATCH:(NSString *)URLString
-                       parameters:(NSDictionary *)parameters
-                          success:(void (^)(NSURLSessionDataTask *))success
-                          failure:(void (^)(NSURLSessionDataTask *, NSError *))failure
-
-- (AFHTTPRequestOperation *)DELETE:(NSString *)URLString
-                        parameters:(NSDictionary *)parameters
-                           success:(void (^)(NSURLSessionDataTask *, id))success
-                           failure:(void (^)(NSURLSessionDataTask *, NSError *))failure
+- (NSURLSessionDataTask *)DELETE:(NSString *)URLString
+                      parameters:(NSDictionary *)parameters
+                         success:(void (^)(NSURLSessionDataTask *, id))success
+                         failure:(void (^)(NSURLSessionDataTask *, NSError *))failure
 ```
 
 Another important change from `AFHTTPClient` is that `baseURL` is no longer required during manager initialization. When specified, a `baseURL` will provide automatic network reachability change notifications, and allow for relative paths to be passed to HTTP verb convenience methods. Without a `baseURL`, network reachability status monitoring will not be available, and full URL strings need to be passed to convenience methods.
