@@ -27,7 +27,7 @@ Copy and paste the following lines into the TextEdit window:
     
     
     platform :ios, '7.0'
-    pod 'AFNetworking', '~> 2.2'
+    pod 'AFNetworking', '~> 2.4'
 
 > Make sure the quotes are straight, not slanted/apostrophes. If TextEdit gives you trouble, use Sublime or copy/paste the code above instead of typing it in.
 
