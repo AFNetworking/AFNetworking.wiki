@@ -25,7 +25,7 @@ TextEdit should open up showing an empty file. You just created the pod file and
 Copy and paste the following lines into the TextEdit window:  
     
     
-    
+    source 'https://github.com/CocoaPods/Specs.git'
     platform :ios, '7.0'
     pod 'AFNetworking', '~> 2.4'
 
