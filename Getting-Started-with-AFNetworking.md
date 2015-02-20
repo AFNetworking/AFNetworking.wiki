@@ -27,7 +27,7 @@ Copy and paste the following lines into the TextEdit window:
     
     source 'https://github.com/CocoaPods/Specs.git'
     platform :ios, '7.0'
-    pod 'AFNetworking', '~> 2.4'
+    pod 'AFNetworking', '~> 2.5'
 
 > Make sure the quotes are straight, not slanted/apostrophes. If TextEdit gives you trouble, use Sublime or copy/paste the code above instead of typing it in.
 
