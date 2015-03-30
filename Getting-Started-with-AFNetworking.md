@@ -18,9 +18,9 @@ CocoaPods is distributed as a ruby gem, and is installed by running the followin
 Project dependencies to be managed by CocoaPods are specified in a file called `Podfile`. Create this file in the same directory as your Xcode project (`.xcodeproj`) file:
 
     $ touch Podfile
-    $ open -e Podfile
+    $ open -a Xcode Podfile
 
-TextEdit should open up showing an empty file. You just created the pod file and opened it! Ready to add some content to the empty pod file?
+You just created the pod file and opened it using Xcode! Ready to add some content to the empty pod file?
 
 Copy and paste the following lines into the TextEdit window:  
     
@@ -29,7 +29,7 @@ Copy and paste the following lines into the TextEdit window:
     platform :ios, '7.0'
     pod 'AFNetworking', '~> 2.5'
 
-> Make sure the quotes are straight, not slanted/apostrophes. If TextEdit gives you trouble, use Sublime or copy/paste the code above instead of typing it in.
+> You shouldn’t use TextEdit to edit the pod file because TextEdit likes to replace standard quotes with more graphically appealing quotes. This can cause CocoaPods to get confused and display errors, so it’s best to just use Xcode or another programming text editor.
 
 ## Step 3: Install Dependencies
 
