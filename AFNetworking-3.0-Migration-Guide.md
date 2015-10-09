@@ -96,6 +96,9 @@ Image downloading has been refactored to follow the architecture from [Alamofire
 
 The UIWebView category has been refactored to use a shared `AFHTTPSessionManager` for its network requests.
 
+####UIAlertView Category has been removed
+The `UIAlertView` category has been removed in AFNetworking 3.0 since it is now deprecated. There are no plans to provide support for `UIAlertController` going forward, as this is logic that should be handled by the application, not this library.
+
 ###Streamlined Example
 The example project has been streamlined to support all available targets, including watchOS, tvOS, and iOS extensions.
 
