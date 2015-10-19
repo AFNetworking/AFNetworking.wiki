@@ -91,6 +91,8 @@ AFHTTPSessionManager *manager = [AFHTTPSessionManager manager];
 }];
 ```
 
+Note that `NSURLSession` is not built upon `NSOperation`. If you have an app that heavily requires on the `NSOperation` aspects of `AFURLConnectionOperation`, there may be additional rework needed for your application to wrap `AFHTTPSessionManager` with an `NSOperation` based approach.
+
 ###UIKit Migrations
 Image downloading has been refactored to follow the architecture from [AlamofireImage](https://github.com/alamofire/alamofireimage) with the new `AFImageDownloader` class. The UIButton and UIImageView categories now delegate image download responsiblities to this class, and each expose a shared reference to a downloader allowing for custom behavior if necessary. The actual methods for downloading remote images from the category interface remain unchanged.
 
