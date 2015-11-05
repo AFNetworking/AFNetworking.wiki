@@ -1,6 +1,6 @@
 **THIS DOCUMENT IS PRERELEASE**
 
-[AFNetworking 3.0](https://github.com/AFNetworking/AFNetworking/tree/3_0_0_branch) is the latest major release of [AFNetworking](http://afnetworking.com), a delightful networking library for iOS & Mac OS X. To keep this library maintainable moving forward, 3.0 removes all support for the now deprecated `NSURLConnection` based API's. If your project was previously using these API's, it is recommended that you now upgrade to the `NSURLSession` based API's. This guide will step you through that process.
+[AFNetworking 3.0](https://github.com/AFNetworking/AFNetworking/tree/3_0_0_branch) is the latest major release of [AFNetworking](http://afnetworking.com), a delightful networking library for iOS & Mac OS X. To keep this library maintainable moving forward, 3.0 removes all support for the now deprecated `NSURLConnection` based APIs. If your project was previously using these APIs, it is recommended that you now upgrade to the `NSURLSession` based APIs. This guide will step you through that process.
 
 This guide is provided in order to ease the transition of existing applications using AFNetworking 2.X to the latest APIs, as well as explain the design and structure of new and changed functionality.
 
@@ -8,10 +8,10 @@ This guide is provided in order to ease the transition of existing applications 
 
 AFNetworking 3.0 officially supports iOS 7+, Mac OS X 10.9+, watchOS 2+, tvOS 9, and Xcode 7. If you'd like to use AFNetworking in a project targeting an older SDK version, please check the [README](https://github.com/AFNetworking/AFNetworking/blob/master/README.md#requirements) for compatibility information.
 
-## NSURLConnection API's Have Been Removed
-AFNetworking 1.0 was built on `NSURLConnection` based API's, and AFNetworking 2.0 provided the option of either using the `NSURLConnection` based API's, or the newer `NSURLSession` based API's. AFNetworking 3.0 is now built exclusively on top of the `NSURLSession` based API's, which lowers the maintainence burden going forward, while allowing for support of any additional features around future enhancements provided by Apple to `NSURLSession`. As of Xcode 7, `NSURLConnection` API has been officially deprecated by Apple. While the API will continue to function, no new features will be added, and Apple has advised all network based functionality to leverage `NSURLSession` going forward.
+## NSURLConnection APIs Have Been Removed
+AFNetworking 1.0 was built on `NSURLConnection` based APIs, and AFNetworking 2.0 provided the option of either using the `NSURLConnection` based APIs, or the newer `NSURLSession` based APIs. AFNetworking 3.0 is now built exclusively on top of the `NSURLSession` based APIs, which lowers the maintainence burden going forward, while allowing for support of any additional features around future enhancements provided by Apple to `NSURLSession`. As of Xcode 7, `NSURLConnection` API has been officially deprecated by Apple. While the API will continue to function, no new features will be added, and Apple has advised all network based functionality to leverage `NSURLSession` going forward.
 
-AFNetworking 2.x will continue to receive critical bug and security fixes, but no new functionality will be added going forward. The Alamofire Software Foundation recommends that all projects migrate to the `NSURLSession` based API's going forward.
+AFNetworking 2.x will continue to receive critical bug and security fixes, but no new functionality will be added going forward. The Alamofire Software Foundation recommends that all projects migrate to the `NSURLSession` based APIs going forward.
 
 ###Classes Removed
 The following classes have been removed from AFNetworking 3.0:
@@ -21,7 +21,7 @@ The following classes have been removed from AFNetworking 3.0:
 * `AFHTTPRequestOperationManager`
 
 ###Modified Classes
-The following classes contained internal implementations based on `NSURLConnection` API's. They have been refactored to use `NSURLSession` API's going forward.
+The following classes contained internal implementations based on `NSURLConnection` APIs. They have been refactored to use `NSURLSession` APIs going forward.
 
 * `UIImageView+AFNetworking`
 * `UIWebView+AFNetworking.h`
