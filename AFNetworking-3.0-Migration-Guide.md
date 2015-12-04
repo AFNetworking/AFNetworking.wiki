@@ -95,13 +95,12 @@ Note that `NSURLSession` is not built upon `NSOperation`. If you have an app tha
 
 ###Tracking Progress
 
-AFNetworking 3.0 uses [`NSProgress`](https://developer.apple.com/library/prerelease/ios/documentation/Foundation/Reference/NSProgress_Class/index.html) to track progress for NSURLSessionTasks. In addition to the convenience methods for upload and download tasks, `AFURLSessionManager` exposes helper methods to create `NSProgress` objects for each type of task:
+AFNetworking 3.0 uses [`NSProgress`](https://developer.apple.com/library/prerelease/ios/documentation/Foundation/Reference/NSProgress_Class/index.html) to track progress for NSURLSessionTasks. In addition to the block based convenience methods for upload and download tasks on `AFURLSessionManager and GET and POST methods on `AFHTTPSessionManager, `AFURLSessionManager` exposes helper methods to access `NSProgress` objects for each task:
 
-* `progressForDataTask:`
 * `uploadProgressForTask:`
 * `downloadProgressForTask:`
 
-Using KVO, progress can then be tracked for each task, assuming the response includes a `Content-Length` header. A test was added in [34cb9ac](https://github.com/AFNetworking/AFNetworking/commit/b083b5dcf15411118901345a8b37fb10f34cb9ac) verifying this behavior.
+Using KVO, progress can then be tracked for each task, assuming the response includes a `Content-Length` header. Please see [#3187](https://github.com/AFNetworking/AFNetworking/pull/3187) for additional information around the progress changes in AFNetworking 3.0
 
 ###UIKit Migrations
 Image downloading has been refactored to follow the architecture from [AlamofireImage](https://github.com/alamofire/alamofireimage) with the new `AFImageDownloader` class. The UIButton and UIImageView categories now delegate image download responsiblities to this class, and each expose a shared reference to a downloader allowing for custom behavior if necessary. The actual methods for downloading remote images from the category interface remain unchanged.
