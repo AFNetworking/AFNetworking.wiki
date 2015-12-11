@@ -84,7 +84,7 @@ op.responseSerializer = [AFJSONResponseSerializer serializer];
 ```Objective-C
 NSURL *URL = [NSURL URLWithString:@"http://example.com/resources/123.json"];
 AFHTTPSessionManager *manager = [AFHTTPSessionManager manager];
-[manager GET:URL.absoluteString parameters:nil success:^(NSURLSessionTask *task, id responseObject) {
+[manager GET:URL.absoluteString parameters:nil progress:nil success:^(NSURLSessionTask *task, id responseObject) {
     NSLog(@"JSON: %@", responseObject);
 } failure:^(NSURLSessionTask *operation, NSError *error) {
     NSLog(@"Error: %@", error);
