@@ -93,7 +93,7 @@ Note that `NSURLSession` is not built upon `NSOperation`. If you have an app tha
 
 ###Tracking Progress
 
-AFNetworking 3.0 uses [`NSProgress`](https://developer.apple.com/library/prerelease/ios/documentation/Foundation/Reference/NSProgress_Class/index.html) to track progress for NSURLSessionTasks. In addition to the block based convenience methods for upload and download tasks on `AFURLSessionManager and GET and POST methods on `AFHTTPSessionManager, `AFURLSessionManager` exposes helper methods to access `NSProgress` objects for each task:
+AFNetworking 3.0 uses [`NSProgress`](https://developer.apple.com/library/prerelease/ios/documentation/Foundation/Reference/NSProgress_Class/index.html) to track progress for NSURLSessionTasks. In addition to the block based convenience methods for upload and download tasks on `AFURLSessionManager` and GET and POST methods on `AFHTTPSessionManager`, `AFURLSessionManager` exposes helper methods to access `NSProgress` objects for each task:
 
 * `uploadProgressForTask:`
 * `downloadProgressForTask:`
