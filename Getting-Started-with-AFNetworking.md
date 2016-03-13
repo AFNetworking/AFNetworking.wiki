@@ -22,7 +22,7 @@ Project dependencies to be managed by CocoaPods are specified in a file called `
 
 You just created the pod file and opened it using Xcode! Ready to add some content to the empty pod file?
 
-Copy and paste the following lines into the TextEdit window:  
+Copy and paste the following lines into the Xcode window:  
     
     
     source 'https://github.com/CocoaPods/Specs.git'
