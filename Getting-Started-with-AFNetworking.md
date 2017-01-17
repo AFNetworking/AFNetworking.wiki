@@ -24,10 +24,11 @@ You just created the pod file and opened it using Xcode! Ready to add some conte
 
 Copy and paste the following lines into the Xcode window:  
     
-    
-    source 'https://github.com/CocoaPods/Specs.git'
-    platform :ios, '7.0'
-    pod 'AFNetworking', '~> 2.5'
+    target "MyTargetName" do
+        source 'https://github.com/CocoaPods/Specs.git'
+        platform :ios, '7.0'
+        pod 'AFNetworking', '~> 2.5'
+    end
 
 > You shouldn’t use TextEdit to edit the pod file because TextEdit likes to replace standard quotes with more graphically appealing quotes. This can cause CocoaPods to get confused and display errors, so it’s best to just use Xcode or another programming text editor.
 
