@@ -11,22 +11,22 @@ AFNetworking 1.0 was built on `NSURLConnection` based APIs, and AFNetworking 2.0
 
 AFNetworking 2.x will continue to receive critical bug and security fixes, but no new functionality will be added going forward. The Alamofire Software Foundation recommends that all projects migrate to the `NSURLSession` based APIs going forward.
 
-###Classes Removed
+### Classes Removed
 The following classes have been removed from AFNetworking 3.0:
 
 * `AFURLConnectionOperation`
 * `AFHTTPRequestOperation`
 * `AFHTTPRequestOperationManager`
 
-###Modified Classes
+### Modified Classes
 The following classes contained internal implementations based on `NSURLConnection` APIs. They have been refactored to use `NSURLSession` APIs going forward.
 
 * `UIImageView+AFNetworking`
 * `UIWebView+AFNetworking.h`
 * `UIButton+AFNetworking.h`
 
-##Migration
-###AFHTTPRequestOperationManager Based Code
+## Migration
+### AFHTTPRequestOperationManager Based Code
 If you were previously using `AFHTTPRequestOperationManager`, you will need to migrate to `AFHTTPSessionManager`. Several components are reused between these classes, including the following:
 
 * `securityPolicy`
@@ -35,7 +35,7 @@ If you were previously using `AFHTTPRequestOperationManager`, you will need to m
 
 The following shows a simple example of migration to `AFHTTPSessionManager`. Note that the HTTP verb methods return `NSURLSessionTask` rather than `AFHTTPRequestOperation`, and the success and failure blocks pass in an `NSURLSessionTask` rather than an `AFHTTPRequestOperation`.
 
-####AFNetworking 2.x
+#### AFNetworking 2.x
 
 ```Objective-C
 AFHTTPRequestOperationManager *manager = [AFHTTPRequestOperationManager manager];
@@ -46,7 +46,7 @@ AFHTTPRequestOperationManager *manager = [AFHTTPRequestOperationManager manager]
 }];
 ```
 
-####AFNetworking 3.x
+#### AFNetworking 3.x
 
 ```Objective-C
 AFHTTPSessionManager *manager = [AFHTTPSessionManager manager];
@@ -57,14 +57,14 @@ AFHTTPSessionManager *manager = [AFHTTPSessionManager manager];
 }];
 ```
 
-###AFHTTPRequestOperation Based Code
+### AFHTTPRequestOperation Based Code
 Unlike `NSURLConnection` objects, which each share application-wide settings for session management, cache policies, cookie storage, and URL protocols, `NSURLSession` objects can configure these all individually. Once a session is initialized with a particular configuration, it can dispatch tasks to fetch data, and upload or download files.
 
 With AFNetworking 2.0, leveraging `AFHTTPRequestOperation`, it was possible to create a single request with no additional overhead and fetch remote data. `NSURLSession` requires slightly more overhead, in order to gain access to functionality for the request itself.
 
 Going forward, making a single request will require the creation of an `AFHTTPSessionManager`, followed by creating a task and starting it.
 
-####AFNetworking 2.x
+#### AFNetworking 2.x
 ```Objective-c
 NSURL *URL = [NSURL URLWithString:@"http://example.com/resources/123.json"];
 NSURLRequest *request = [NSURLRequest requestWithURL:URL];
@@ -78,7 +78,7 @@ op.responseSerializer = [AFJSONResponseSerializer serializer];
 [[NSOperationQueue mainQueue] addOperation:op];
 ```
 
-####AFNetworking 3.x
+#### AFNetworking 3.x
 ```Objective-C
 NSURL *URL = [NSURL URLWithString:@"http://example.com/resources/123.json"];
 AFHTTPSessionManager *manager = [AFHTTPSessionManager manager];
@@ -91,7 +91,7 @@ AFHTTPSessionManager *manager = [AFHTTPSessionManager manager];
 
 Note that `NSURLSession` is not built upon `NSOperation`. If you have an app that heavily relies on the `NSOperation` aspects of `AFURLConnectionOperation`, there may be additional rework needed for your application to wrap `AFHTTPSessionManager` with an `NSOperation` based approach.
 
-###Tracking Progress
+### Tracking Progress
 
 AFNetworking 3.0 uses [`NSProgress`](https://developer.apple.com/library/prerelease/ios/documentation/Foundation/Reference/NSProgress_Class/index.html) to track progress for NSURLSessionTasks. In addition to the block based convenience methods for upload and download tasks on `AFURLSessionManager` and GET and POST methods on `AFHTTPSessionManager`, `AFURLSessionManager` exposes helper methods to access `NSProgress` objects for each task:
 
@@ -100,16 +100,16 @@ AFNetworking 3.0 uses [`NSProgress`](https://developer.apple.com/library/prerele
 
 Using KVO, progress can then be tracked for each task, assuming the response includes a `Content-Length` header. Please see [#3187](https://github.com/AFNetworking/AFNetworking/pull/3187) for additional information around the progress changes in AFNetworking 3.0
 
-###UIKit Migrations
+### UIKit Migrations
 Image downloading has been refactored to follow the architecture from [AlamofireImage](https://github.com/alamofire/alamofireimage) with the new `AFImageDownloader` class. The UIButton and UIImageView categories now delegate image download responsiblities to this class, and each expose a shared reference to a downloader allowing for custom behavior if necessary. The actual methods for downloading remote images from the category interface remain unchanged.
 
 The UIWebView category has been refactored to use a shared `AFHTTPSessionManager` for its network requests.
 
-####UIAlertView Category has been removed
+#### UIAlertView Category has been removed
 The `UIAlertView` category has been removed in AFNetworking 3.0 since it is now deprecated. There are no plans to provide support for `UIAlertController` going forward, as this is logic that should be handled by the application, not this library.
 
-###Streamlined Example
+### Streamlined Example
 The example project has been streamlined to support all available targets, including watchOS, tvOS, and iOS extensions.
 
-##Help
+## Help
 If you have any additional questions around migration, feel free to open a documentation issue on Github to get more clarity added to this guide.
