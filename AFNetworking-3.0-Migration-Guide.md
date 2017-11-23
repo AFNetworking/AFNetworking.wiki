@@ -1,4 +1,4 @@
-[AFNetworking 3.0](https://github.com/AFNetworking/AFNetworking/tree/3.0.0) is the latest major release of [AFNetworking](http://afnetworking.com), a delightful networking library for iOS & Mac OS X. To keep this library maintainable moving forward, 3.0 removes all support for the now deprecated `NSURLConnection` based APIs. If your project was previously using these APIs, it is recommended that you now upgrade to the `NSURLSession` based APIs. This guide will step you through that process.
+[AFNetworking 3.0](https://github.com/AFNetworking/AFNetworking/tree/3.0.0) is the latest major release of [AFNetworking](http://afnetworking.com), a delightful networking library for iOS, macOS, watchOS, and tvOS. To keep this library maintainable moving forward, 3.0 removes all support for the now deprecated `NSURLConnection` based APIs. If your project was previously using these APIs, it is recommended that you now upgrade to the `NSURLSession` based APIs. This guide will step you through that process.
 
 This guide is provided in order to ease the transition of existing applications using AFNetworking 2.X to the latest APIs, as well as explain the design and structure of new and changed functionality.
 
@@ -22,8 +22,8 @@ The following classes have been removed from AFNetworking 3.0:
 The following classes contained internal implementations based on `NSURLConnection` APIs. They have been refactored to use `NSURLSession` APIs going forward.
 
 * `UIImageView+AFNetworking`
-* `UIWebView+AFNetworking.h`
-* `UIButton+AFNetworking.h`
+* `UIWebView+AFNetworking`
+* `UIButton+AFNetworking`
 
 ## Migration
 ### AFHTTPRequestOperationManager Based Code
