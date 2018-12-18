@@ -101,7 +101,7 @@ AFNetworking 3.0 uses [`NSProgress`](https://developer.apple.com/library/prerele
 Using KVO, progress can then be tracked for each task, assuming the response includes a `Content-Length` header. Please see [#3187](https://github.com/AFNetworking/AFNetworking/pull/3187) for additional information around the progress changes in AFNetworking 3.0
 
 ### UIKit Migrations
-Image downloading has been refactored to follow the architecture from [AlamofireImage](https://github.com/alamofire/alamofireimage) with the new `AFImageDownloader` class. The UIButton and UIImageView categories now delegate image download responsiblities to this class, and each expose a shared reference to a downloader allowing for custom behavior if necessary. The actual methods for downloading remote images from the category interface remain unchanged.
+Image downloading has been refactored to follow the architecture from [AlamofireImage](https://github.com/alamofire/alamofireimage) with the new `AFImageDownloader` class. The UIButton and UIImageView categories now delegate image download responsibilities to this class, and each expose a shared reference to a downloader allowing for custom behavior if necessary. The actual methods for downloading remote images from the category interface remain unchanged.
 
 The UIWebView category has been refactored to use a shared `AFHTTPSessionManager` for its network requests.
 
