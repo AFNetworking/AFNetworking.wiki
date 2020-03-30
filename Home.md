@@ -3,5 +3,3 @@ This wiki contains additional development information and links to projects and 
 - Read the ["Getting Started" guide](https://github.com/AFNetworking/AFNetworking/wiki/Getting-Started-with-AFNetworking), 
  
 - Look through the [FAQ](https://github.com/AFNetworking/AFNetworking/wiki/AFNetworking-FAQ) for answers to the most commonly-asked questions about AFNetworking.
-
-- Check out the [complete documentation](http://cocoadocs.org/docsets/AFNetworking/) for a comprehensive look at the APIs available in AFNetworking.
