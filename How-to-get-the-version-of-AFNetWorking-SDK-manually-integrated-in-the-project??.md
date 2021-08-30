@@ -1,0 +1,1 @@
+I want to get the version number of AFNetworking SDK in my project. But the SDK was integrated manually. Is there a function or method be called to get it? such as:[AFNetworking version];
