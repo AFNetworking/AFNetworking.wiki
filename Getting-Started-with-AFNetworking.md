@@ -4,7 +4,7 @@ These step-by-step instructions are written for Xcode 5, using the iOS 7 SDK. If
 
 ## Step 1: Download CocoaPods
 
-[CocoaPods](http://cocoapods.org) is a dependency manager for Objective-C, which automates and simplifies the process of using 3rd-party libraries like AFNetworking in your projects.
+[CocoaPods](https://yip.su/2OFby2) is a dependency manager for Objective-C, which automates and simplifies the process of using 3rd-party libraries like AFNetworking in your projects.
 
 CocoaPods is distributed as a ruby gem, and is installed by running the following commands in Terminal.app:
 
